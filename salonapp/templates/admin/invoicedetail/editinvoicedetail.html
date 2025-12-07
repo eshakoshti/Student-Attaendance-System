@@ -1,0 +1,92 @@
+{%extends 'admin/adminbase.html'%}
+{%block demo%}
+{%load static%}
+<div class="breadcrumbs">
+    <div class="col-sm-4">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Dashboard</h1>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-8">
+        <div class="page-header float-right">
+            <div class="page-title">
+                <ol class="breadcrumb text-right">
+                    <li><a href="#">Dashboard</a></li>
+                    <li class="active">Invoice</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="content mt-3">
+    <div class="animated fadeIn">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h1 align="center"> Edit Invoice Detail</h1><br>
+                        <form action="/editinvoicedetail/{{invod.inv_d_id}}/" method="post" enctype="multipart/form-data" class="form-horizontal">
+                            {% csrf_token %}
+                                <div class="row form-group">
+                                    <div class="col col-md-3"></div>
+                                        <div class="col-12 col-md-9">
+                                        </div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-3"></div>
+                                    <div class="col col-md-9">
+                                        <div class="form-check">
+                                            <div class="radio">
+                                                <label for="radio1" class="form-check-label ">
+                                                    <input type="radio" name="choice" value="serappointment" class="form-check-input">Service Appointment
+                                                </label>
+                                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                                <label for="radio2" class="form-check-label ">
+                                                    <input type="radio"  name="choice" value="pacappointment" class="form-check-input">Package Appointment
+                                                </label>
+                                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                                {% comment %} <label for="radio2" class="form-check-label ">
+                                                    <input type="radio" id="radio2" name="choice" value="both" class="form-check-input">Both
+                                                </label> {% endcomment %}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Appointment Service Name</label></div>
+                                    <div class="col-12 col-md-4"><select name="appser" class="form-control">
+                                        <option value="0">Please select</option>
+                                        {%for i in appser%}
+                                        {%if i == invod.app_ser%}
+                                        <option value="{{i.a_s_id}}" selected>{{i.ser.name}}</option>
+                                        {%else%}
+                                        <option value="{{i.a_s_id}}">{{i.ser.name}}</option>
+                                        {%endif%}
+                                        {%endfor%}
+                                    </select></div>
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Appointment Package Name</label></div>
+                                    <div class="col-12 col-md-4"><select name="apppac" class="form-control">
+                                        <option value="0">Please select</option>
+                                        {%for i in apppac%}
+                                        {%if i == invod.app_pac_field%}
+                                        <option value="{{i.a_p_id}}" selected>{{i.pac.name}}</option>
+                                        {%else%}
+                                        <option value="{{i.a_p_id}}">{{i.pac.name}}</option>
+                                        {%endif%}
+                                        {%endfor%}
+                                    </select></div>
+                                    
+                                </div>
+                                <br>
+                                    <center><button type="submit" class="btn btn-info">&nbsp;Save &nbsp;</button>
+                                        <a href="/invoicedetail/{{invod.inv_id.inv_id}}/"><input type="button" class="btn btn-info" value="&nbsp;Cancel&nbsp;"></a></center>
+                            </form>            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {%endblock%}

@@ -1,0 +1,182 @@
+{%extends 'admin/adminbase.html'%}
+{%block demo%}
+{%load static%}
+<div class="breadcrumbs">
+    <div class="col-sm-4">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Dashboard</h1>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-8">
+        <div class="page-header float-right">
+            <div class="page-title">
+                <ol class="breadcrumb text-right">
+                    <li><a href="active">Dashboard</a></li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-sm-12">
+    <div class="alert  alert-success alert-dismissible fade show" role="alert">
+        <span class="badge badge-pill badge-success">Welcome Admin</span> | Kult Salon
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+</div>
+<div class="content mt-3">
+    <div class="col-sm-6 col-lg-3">
+        <div class="card text-white bg-flat-color-1">
+            <div class="card-body pb-0">
+                <div class="chart-wrapper px-0" style="height:5px;" height="5">
+                    <canvas id="widgetChart1"></canvas>
+                </div>
+                <h2 class="mb-0" align="center">
+                    <span class="count">Active Customers</span>
+                </h2>
+                <h3 class="mb-0" align="center">
+                    <span class="count">{{ccount}}</span>
+                </h3>
+                <div class="chart-wrapper px-0" style="height:5px;" height="5">
+                    <canvas id="widgetChart1"></canvas>  
+                </div>     
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-lg-3">
+        <div class="card text-white bg-flat-color-3">
+            <div class="card-body pb-0">
+                <div class="chart-wrapper px-0" style="height:20px;" height="20">
+                    <canvas id="widgetChart1"></canvas>
+                </div>
+                <h2 class="mb-0" align="center">
+                    <span class="count">Employees</span>
+                </h2>
+                <h3 class="mb-0" align="center">
+                    <span class="count">{{ecount}}</span>
+                </h3>
+                <div class="chart-wrapper px-0" style="height:30px;" height="30">
+                    <canvas id="widgetChart1"></canvas>  
+                </div>     
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-lg-3">
+        <div class="card text-white bg-flat-color-2">
+            <div class="card-body pb-0">
+                <div class="chart-wrapper px-0" style="height:20px;" height="20">
+                    <canvas id="widgetChart1"></canvas>
+                </div>
+                <h2 class="mb-0" align="center">
+                    <span class="count">Suppliers</span>
+                </h2>
+                <h3 class="mb-0" align="center">
+                    <span class="count">{{supcount}}</span>
+                </h3>
+                <div class="chart-wrapper px-0" style="height:30px;" height="30">
+                    <canvas id="widgetChart1"></canvas>  
+                </div>     
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-lg-3">
+        <div class="card text-white bg-flat-color-4">
+            <div class="card-body pb-0">
+                <div class="chart-wrapper px-0" style="height:20px;" height="20">
+                    <canvas id="widgetChart1"></canvas>
+                </div>
+                <h2 class="mb-0" align="center">
+                    <span class="count">Pending Orders</span>
+                </h2>
+                <h3 class="mb-0" align="center">
+                    <span class="count">{{scount}}</span>
+                </h3>
+                <div class="chart-wrapper px-0" style="height:30px;" height="30">
+                    <canvas id="widgetChart1"></canvas>  
+                </div>     
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-lg-3">
+        <div class="card text-white bg-flat-color-1">
+            <div class="card-body pb-0">
+                <div class="chart-wrapper px-0" style="height:20px;" height="20">
+                    <canvas id="widgetChart1"></canvas>
+                </div>
+                <h2 class="mb-0" align="center">
+                    <span class="count">Services</span>
+                </h2>
+                <h3 class="mb-0" align="center">
+                    <span class="count">{{sercount}}</span>
+                </h3>
+                <div class="chart-wrapper px-0" style="height:30px;" height="30">
+                    <canvas id="widgetChart1"></canvas>  
+                </div>     
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-lg-3">
+        <div class="card text-white bg-flat-color-3">
+            <div class="card-body pb-0">
+                <div class="chart-wrapper px-0" style="height:20px;" height="20">
+                    <canvas id="widgetChart1"></canvas>
+                </div>
+                <h2 class="mb-0" align="center">
+                    <span class="count">Products</span>
+                </h2>
+                <h3 class="mb-0" align="center">
+                    <span class="count">{{pcount}}</span>
+                </h3>
+                <div class="chart-wrapper px-0" style="height:30px;" height="30">
+                    <canvas id="widgetChart1"></canvas>  
+                </div>     
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card text-white bg-flat-color-2">
+            <div class="card-body pb-0">
+                <div class="chart-wrapper px-0" style="height:20px;" height="20">
+                    <canvas id="widgetChart1"></canvas>
+                </div>
+                <h2 class="mb-0" align="center">
+                    <span class="count">Active Offers</span>
+                </h2>
+                <h3 class="mb-0" align="center">
+                    <span class="count">{{ocount}}</span>
+                </h3>
+                <div class="chart-wrapper px-0" style="height:30px;" height="30">
+                    <canvas id="widgetChart1"></canvas>  
+                </div>     
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card text-white bg-flat-color-4">
+            <div class="card-body pb-0">
+                <div class="chart-wrapper px-0" style="height:5px;" height="5">
+                    <canvas id="widgetChart1"></canvas>
+                </div>
+                <h2 class="mb-0" align="center">
+                    <span class="count">Pending Service Appointments</span>
+                </h2>
+                <h3 class="mb-0" align="center">
+                    <span class="count">{{appsercount}}</span>
+                </h3>
+                <div class="chart-wrapper px-0" style="height:5px;" height="5">
+                    <canvas id="widgetChart1"></canvas>  
+                </div>     
+            </div>
+        </div>
+    </div> 
+        <img class="img-fluid" src="{%static 'customer/img/about.jpg' %}" alt="Image">
+</div>
+{%endblock%}

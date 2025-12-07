@@ -1,0 +1,52 @@
+{%extends 'admin/adminbase.html'%}
+{%block demo%}
+{%load static%}
+<div class="breadcrumbs">
+    <div class="col-sm-4">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Dashboard</h1>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-8">
+        <div class="page-header float-right">
+            <div class="page-title">
+                <ol class="breadcrumb text-right">
+                    <li><a href="#">Dashboard</a></li>
+                    <li class="active">Appointment</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="content mt-3">
+    <div class="animated fadeIn">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h1 align="center"> Edit Appointment</h1><br>
+                        <form action="/editappointment/{{app.app_id}}/" method="post" enctype="multipart/form-data" class="form-horizontal">
+                            {% csrf_token %}
+                            <div class="row form-group">
+                                <div class="col col-md-3"></div>
+                                    <div class="col-12 col-md-9">
+                                    </div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Customer Name</label></div>
+                                    <div class="col-12 col-md-4"><input type="text" id="text-input" name="name" value="{{app.cust.name}}"  class="form-control" readonly></div>
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Datetime</label></div>
+                                    <div class="col-12 col-md-4"><input type="datetime-local" id="text-input" name="date" value="{{app.datetime|date:'Y-m-d H:i:s' }}"  class="form-control"></div>
+                                </div>
+                                <center><button type="submit" class="btn btn-info">&nbsp;Save &nbsp;</button>
+                                    <a href="/appointment/"><input type="button" class="btn btn-info" value="&nbsp;Cancel&nbsp;"></a></center>
+                        </form>            
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{%endblock%}

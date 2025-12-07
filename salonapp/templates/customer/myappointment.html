@@ -1,0 +1,73 @@
+{%extends 'customer/customerbase.html'%}
+{%block demo%}
+<div class="container-fluid bg-secondary mb-5">
+  <div class="d-flex flex-column align-items-center justify-content-center" style="min-height: 300px">
+      <h1 class="font-weight-semi-bold text-uppercase mb-3">My Appointment</h1>
+      <div class="d-inline-flex">
+          <p class="m-0"><a href=""><h5>Home</h5></a></p>
+          <p class="m-0 px-2">-</p>
+          <p class="m-0"><h5>My Appointment</h5></p>
+      </div>
+  </div>
+</div>
+<div class="container-fluid pt-5">
+  <div class="row px-xl-5">
+    <div class="col-lg-12">
+      {%for a in app%}
+      <div class="card border-secondary mb-5">
+          <div class="card-body">
+              <h5 class="font-weight-medium mb-3"><font color="#ba6a62">{{a.datetime}} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Quantity&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Price&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Status</font></h5>
+              
+              {%for i in sapp%}
+              {%if i.app == a%}
+              <div class="d-flex justify-content-between">
+                <table width="100%">
+                  <tr>
+                  <td width="800px" height="35px">{{i.ser.name}}</td>
+                  <td width="300px">{{i.quantity}}</td>
+                  <td width="300px">{{i.ser.price}}</td>
+                  <td>{{i.status}}</td>
+                </tr>
+              </table>
+              </div>
+              {%endif%}
+              {%endfor%}
+              {%for i in papp%}
+              {%if i.app == a%}
+              <div class="d-flex justify-content-between">
+                <table width="100%">
+                  <tr>
+                  <td width="800px" height="35px">{{i.pac.name}}</td>
+                  <td width="300px">{{i.quantity}}</td>
+                  <td width="300px">{{i.pac.price}}</td>
+                  <td>{{i.status}}</td>
+                  </tr>
+                </table>
+              </div>
+              {%endif%}
+              {%endfor%}
+            {% comment %} <div class="d-flex justify-content-between">
+              <p></p>
+              
+            </div> {% endcomment %}
+
+          </div>
+          {% comment %} <div class="card-footer border-secondary bg-transparent">
+              <div class="d-flex justify-content-between mt-2">
+                  <h5 class="font-weight-bold"></h5>
+                  <h5 class="font-weight-bold"></h5>
+              </div>
+          </div> {% endcomment %}
+      </div>
+      {%endfor%}
+  </div>
+</div>
+{%endblock%}

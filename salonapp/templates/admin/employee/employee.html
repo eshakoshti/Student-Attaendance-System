@@ -1,0 +1,121 @@
+{%extends 'admin/adminbase.html'%}
+{%block demo%}
+{%load static%}
+<div class="breadcrumbs">
+    <div class="col-sm-4">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Dashboard</h1>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-8">
+        <div class="page-header float-right">
+            <div class="page-title">
+                <ol class="breadcrumb text-right">
+                    <li><a href="#">Dashboard</a></li>
+                    <li class="active">Employee</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="content mt-3">
+    <div class="animated fadeIn">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h1 align="center">Employee </h1>
+                        <table id="bootstrap-data-table-export" class="table table-striped table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Employee Id</th>
+                                    <th>Name</th>
+                                    <th>Details</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {%for e in emp%}
+                                <tr>
+                                    <td>{{e.emp_id}}</td>
+                                    <td>{{e.name}}</td>
+                                    <td><a href="/employeedetail/{{e.emp_id}}">Show</td>
+                                    <td>
+                                        <a href="/editemployee/{{e.emp_id}}/"><img src="{%static 'admin/images/3.png' %}" alt="Edit"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                        <a href="/deleteemployee/{{e.emp_id}}/" onclick="return confirm('Do you want to delete this data?')"><img src="{%static 'admin/images/delete.png' %}" alt="Edit"></a>
+                                    </td>
+                                </tr>
+                                {%endfor%}
+                            </tbody>
+                        </table> 
+                        <div class="card-header">
+                            <h1 align="center">Add Employee</h1>
+                        </div>
+                        <form action="/addemployee/" method="post" enctype="multipart/form-data" class="form-horizontal">
+                            {% csrf_token %}
+                                <div class="row form-group">
+                                    <div class="col col-md-2"></div>
+                                    <div class="col col-md-8"></div>
+                                    <div class="col-12 col-md-2"></div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Name</label></div>
+                                    <div class="col-12 col-md-4"><input type="text" id="text-input" name="name"  placeholder="Name of Employee" class="form-control" required></div>
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">DOB</label></div>
+                                    <div class="col-12 col-md-4"><input type="date" id="text-input" name="dob"  placeholder="DOB of Employee" class="form-control"></div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Gender</label></div>
+                                    <div class="col-12 col-md-4">
+                                        <div class="form-check">
+                                            <div class="radio">
+                                                <label for="radio1" class="form-check-label ">
+                                                    <input type="radio" id="radio1" name="gender" value="Male" class="form-check-input">Male
+                                                </label>
+                                            </div>
+                                            <div class="radio">
+                                                <label for="radio2" class="form-check-label ">
+                                                    <input type="radio" id="radio2" name="gender" value="Female" class="form-check-input">Female
+                                                </label>
+                                            </div>
+                                    </div>
+                                </div>
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Contact No</label></div>
+                                    <div class="col-12 col-md-4"><input type="tel" id="text-input" name="contactno" value="{{emp.contact_no}}" pattern="[0-9]{10}" placeholder="Contact no of Employee" class="form-control" required></div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Address </label></div>
+                                    <div class="col-12 col-md-4"><textarea name="address"  id="textarea-input" rows="9" placeholder="Content..." class="form-control" required></textarea></div>
+                                    <div class="col col-md-2"><label for="select" class=" form-control-label">Area Name</label></div>
+                                    <div class="col-12 col-md-4">
+                                        <select name="area" class="form-control">
+                                            <option value="0">Please select</option>
+                                            {%for i in area%}
+                                            <option value="{{i.pincode}}">{{i.name}}</option>
+                                            {%endfor%}
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Email Id</label></div>
+                                    <div class="col-12 col-md-4"><input type="email" id="text-input" name="email"  placeholder="Email id of Employee" class="form-control" required></div>
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Password</label></div>
+                                    <div class="col-12 col-md-4"><input type="password" id="text-input" name="password"  placeholder="Password of Employee" class="form-control" required></div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Joining Date</label></div>
+                                    <div class="col-12 col-md-4"><input type="date" id="text-input" name="joining"  placeholder="Joining Date of Employee" class="form-control"></div>
+                                </div>
+                                <br>
+                                    <center><button type="submit" class="btn btn-info">&nbsp;Save &nbsp;</button></center>
+                        </form>         
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{%endblock%}

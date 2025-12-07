@@ -1,0 +1,62 @@
+{%extends 'customer/customerbase.html'%}
+{%block demo%}
+<div class="container-fluid bg-secondary mb-5">
+    <div class="d-flex flex-column align-items-center justify-content-center" style="min-height: 300px">
+        <h1 class="font-weight-semi-bold text-uppercase mb-3">Product Details</h1>
+        <div class="d-inline-flex">
+            <p class="m-0"><a href=""><h5>Home</h5></a></p>
+            <p class="m-0 px-2">-</p>
+            <p class="m-0"><h5>Product Details</h5></p>
+        </div>
+    </div>
+</div>
+<div class="container-fluid py-5">
+    <form action="/saveproductcart/{{prod.pro_d_id}}/" method="post">
+        {% csrf_token %}
+
+        <div class="row px-xl-5">
+        <div class="col-lg-5 pb-5">
+            <div id="product-carousel" data-ride="carousel">
+                <div class="carousel-inner border">
+                    <div class="carousel-item active">
+                        <img class="w-100 h-100" name="image" src="{{prod.image}}" alt="Image">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5 pb-5">
+            <h3 class="font-weight-semi-bold">{{prod.pro.name}}</h3>
+            <h3 class="font-weight-semi-bold">Brand : {{prod.pro.brand.name}}</h3>
+            <h3 class="font-weight-semi-bold mb-4">{{prod.price}}</h3>
+            <h3 class="font-weight-semi-bold mb-4">{{prod.quantity}}</h3>
+            <input type="number" name="price" value="{{prod.price}}" hidden>
+            <p class="mb-4"><h5>{{prod.pro.description}}</h5></p>
+            <div class="d-flex align-items-center mb-4 pt-2">
+                <div class="input-group quantity mr-3" style="width: 130px;">
+                    <div class="input-group-btn">
+                        <button type="button" class="btn btn-primary btn-minus" >
+                        <i class="fa fa-minus"></i>
+                        </button>
+                    </div>
+                    <input type="text" name="quantity" class="form-control bg-secondary text-center" value="{{oldqty}}">
+                    <div class="input-group-btn">
+                        <button type="button" class="btn btn-primary btn-plus">
+                            <i class="fa fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <button class="btn btn-primary px-3"><i class="fa fa-shopping-cart mr-1"></i> Add To Cart</button>
+            </div>
+            <div class="d-flex align-items-center mb-4 pt-2">
+                {{msg}}
+                </div>
+        </form>
+            
+        </div>
+    </div>
+    
+
+</div>
+{%endblock%}

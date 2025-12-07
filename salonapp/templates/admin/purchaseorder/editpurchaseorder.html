@@ -1,0 +1,69 @@
+{%extends 'admin/adminbase.html'%}
+{%block demo%}
+{%load static%}
+<div class="breadcrumbs">
+    <div class="col-sm-4">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Dashboard</h1>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-8">
+        <div class="page-header float-right">
+            <div class="page-title">
+                <ol class="breadcrumb text-right">
+                    <li><a href="#">Dashboard</a></li>
+                    <li><a href="#">Order</a></li>
+                    <li class="active">Purchase Order</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="content mt-3">
+    <div class="animated fadeIn">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h1 align="center"> Edit Purchase Order</h1>
+                        <form action="/editpurchaseorder/{{pur.pur_id}}/" method="post" enctype="multipart/form-data" class="form-horizontal">
+                            {% csrf_token %}
+                            <div class="row form-group">  
+                                <div class="col col-md-3"></div>
+                                    <div class="col-12 col-md-9">
+                                    </div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Date</label></div>
+                                    <div class="col-12 col-md-4"><input type="date" id="text-input" name="date" value={{pur.date|date:'Y-m-d' }} placeholder="Date of Purchase Order" class="form-control"></div>
+                                        <div class="col col-md-2"><label for="select" class=" form-control-label">Supplier Name</label></div>
+                                        <div class="col-12 col-md-4">
+                                            <select name="sup" class="form-control" required>
+                                                <option value="0">Please select</option>
+                                                {%for i in sup%}
+                                                {%if i == pur.sup%}
+                                                <option value="{{i.sup_id}}" selected>{{i.contact_name}}</option>
+                                                {%else%}
+                                                <option value="{{i.sup_id}}">{{i.contact_name}}</option>
+                                                {%endif%}
+                                                {%endfor%}
+                                            </select>
+                                        </div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Amount</label></div>
+                                    <div class="col-12 col-md-4"><input type="number" id="text-input" name="amount" value="{{pur.amount}}" placeholder="Amount of Purchase Order" class="form-control" readonly></div>
+                                </div>
+                                <br>
+                                    <center><button type="submit" class="btn btn-info">&nbsp;Save &nbsp;</button>
+                                        <a href="/purchaseorder/"><input type="button" class="btn btn-info" value="&nbsp;Cancel&nbsp;"></a></center>
+                            </div>            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{%endblock%}

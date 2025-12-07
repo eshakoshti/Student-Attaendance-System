@@ -1,0 +1,141 @@
+{%extends 'customer/customerbase.html'%}
+{%block demo%}
+<div class="container-fluid bg-secondary mb-5">
+    <div class="d-flex flex-column align-items-center justify-content-center" style="min-height: 300px">
+        <h1 class="font-weight-semi-bold text-uppercase mb-3">Registration</h1>
+        
+    </div>
+</div>
+<div class="container-fluid pt-5">
+    <div class="text-center mb-4">
+        <h2 class="section-title px-5"><span class="px-2">Registration</span></h2>
+    </div>
+    <form action="/registration/" method="post" >
+        
+            <div class="contact-form">
+                <div id="success"></div>
+                {% csrf_token %}
+                    <div class="row px-xl-5">
+                        <div class="col-lg-2 mb-5">
+                        </div>
+                        <div class="col-lg-1 mb-5">
+                        <label for="text-input" class=" form-control-label">Name</label>
+                        </div>
+                       <div class="col-lg-6 mb-5">
+                        <input type="text" class="form-control" id="name" name="name" placeholder="Enter your Name"
+                            required="required" data-validation-required-message=" Enter your Name" />
+                        <p class="help-block text-danger"></p>
+                       </div>
+                    </div>
+                    <div class="row px-xl-5">
+                        <div class="col-lg-2 mb-5">
+                        </div>
+                        <div class="col-lg-1 mb-5">
+                        <label for="text-input" class=" form-control-label">Gender</label>
+                        </div>
+                       <div class="col-lg-6 mb-5">
+                        <input type="radio" id="radio1" name="gender" value="Male" class="">Male&nbsp;&nbsp;&nbsp;
+                        <input type="radio" id="radio1" name="gender" value="Male" class="">Female
+                        <p class="help-block text-danger"></p>
+                       </div>
+                    </div>
+                    <div class="row px-xl-5">
+                        <div class="col-lg-2 mb-5">
+                        </div>
+                        <div class="col-lg-1 mb-5">
+                        <label for="text-input" class=" form-control-label">DOB</label>
+                        </div>
+                       <div class="col-lg-6 mb-5">
+                        <input type="date" class="form-control" id="dob" name="dob" placeholder="Enter your Birthdate"
+                            required="required" data-validation-required-message=" Enter your Birthdate" />
+                        <p class="help-block text-danger"></p>
+                       </div>
+                    </div>
+                    <div class="row px-xl-5">
+                        <div class="col-lg-2 mb-5">
+                        </div>
+                        <div class="col-lg-1 mb-5">
+                        <label for="text-input" class=" form-control-label">Contact No</label>
+                        </div>
+                       <div class="col-lg-6 mb-5">
+                        <input type="tel" class="form-control" id="contact" name="contactno" placeholder="Enter your Mobile No"
+                            required="required" pattern="[0-9]{10}" data-validation-required-message=" Enter your Mobile No" />
+                        <p class="help-block text-danger"></p>
+                       </div>
+                    </div>
+                    <div class="row px-xl-5">
+                        <div class="col-lg-2 mb-5">
+                        </div>
+                        <div class="col-lg-1 mb-5">
+                        <label for="text-input" class=" form-control-label">Email Id</label>
+                        </div>
+                       <div class="col-lg-6 mb-5">
+                        <input type="email" class="form-control" id="email" name="email" placeholder="Enter your Email Id"
+                            required="required" data-validation-required-message=" Enter your Email Id" />
+                        <p class="help-block text-danger"></p>
+                       </div>
+                    </div>
+                    <div class="row px-xl-5">
+                        <div class="col-lg-2 mb-5">
+                        </div>
+                        <div class="col-lg-1 mb-5">
+                        <label for="text-input" class=" form-control-label">Address</label>
+                        </div>
+                       <div class="col-lg-6 mb-5">
+                        <textarea class="form-control" cols="30" rows="5" id="address" name="address" placeholder="Enter your Address"
+                            required="required" data-validation-required-message=" Enter your Address"></textarea>
+                        <p class="help-block text-danger"></p>
+                       </div>
+                    </div>
+                    <div class="row px-xl-5">
+                        <div class="col-lg-2 mb-5">
+                        </div>
+                        <div class="col-lg-1 mb-5">
+                        <label for="text-input" class=" form-control-label">Area</label>
+                        </div>
+                       <div class="col-lg-6 mb-5">
+                        <select name="area" class="form-control" required="required"  data-validation-required-message=" Select your Area">
+                            <option value="0">Please select your Area</option>
+                            {%for i in area%}
+                            <option value="{{i.pincode}}">{{i.name}}</option>
+                            {%endfor%}
+                        </select>
+                        <p class="help-block text-danger"></p>
+                       </div>
+                    </div>
+                    <div class="row px-xl-5">
+                        <div class="col-lg-2 mb-5">
+                        </div>
+                        <div class="col-lg-1 mb-5">
+                        <label for="text-input" class=" form-control-label">Password</label>
+                        </div>
+                       <div class="col-lg-6 mb-5">
+                        <input type="password" class="form-control" id="password" name="password" placeholder="Enter Password"
+                            required="required" data-validation-required-message=" Enter Password" />
+                        <p class="help-block text-danger"></p>
+                       </div>
+                    </div>
+                    {% comment %} <div class="row px-xl-5">
+                        <div class="col-lg-2 mb-5">
+                        </div>
+                        <div class="col-lg-1 mb-5">
+                        <label for="text-input" class=" form-control-label">Confirm Password</label>
+                        </div>
+                       <div class="col-lg-6 mb-5">
+                        <input type="password" class="form-control" id="cpassword" name="cpassword" placeholder="Enter Confirm Password"
+                            required="required" data-validation-required-message=" Enter Confirm Password" />
+                        <p class="help-block text-danger"></p>
+                       </div>
+                    </div> {% endcomment %}
+                    <div class="row px-xl-5">
+                        <div class="col-lg-5 mb-5">
+                        </div>
+                        <button class="btn btn-primary py-2 px-4" type="submit" id="sendMessageButton">Submit</button>
+                    </div>
+                </div>
+                
+            </div>
+        
+    </form>
+</div>
+{%endblock%}

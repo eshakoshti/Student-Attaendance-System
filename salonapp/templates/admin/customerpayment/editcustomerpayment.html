@@ -1,0 +1,113 @@
+{%extends 'admin/adminbase.html'%}
+{%block demo%}
+{%load static%}
+<div class="breadcrumbs">
+    <div class="col-sm-4">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Dashboard</h1>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-8">
+        <div class="page-header float-right">
+            <div class="page-title">
+                <ol class="breadcrumb text-right">
+                    <li><a href="#">Dashboard</a></li>
+                    <li><a href="#">Invoice</a></li>
+                    <li class="active">Customer Payment</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="content mt-3">
+    <div class="animated fadeIn">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h1 align="center">Edit Customer Payment </h1>
+                        <form action="/editpayment/{{pay.p_id}}/" method="post" enctype="multipart/form-data" class="form-horizontal">
+                            {% csrf_token %}
+                                <div class="row form-group">
+                                    <div class="col col-md-3"></div>
+                                        <div class="col-12 col-md-9">
+                                        </div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Date</label></div>
+                                    <div class="col-12 col-md-4"><input type="date" id="text-input" name="date" value="{{pay.date|date:'Y-m-d' }}" placeholder="Date of Payment" class="form-control" required></div>
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Sell Name</label></div>
+                                    <div class="col-12 col-md-4"><select name="sname" class="form-control">
+                                        <option value="0">Please select</option>
+                                        {%for i in sell%}
+                                        {%if i == pay.sell%}
+                                        <option value="{{i.sell_id}}">{{i.cust.name}}</option>
+                                        {%else%}
+                                        <option value="{{i.sell_id}}" selected>{{i.cust.name}}</option>
+                                        {%endif%}
+                                        {%endfor%}
+                                    </select></div>
+                                    
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Appointment Name</label></div>
+                                    <div class="col-12 col-md-4"><select name="aname" class="form-control">
+                                        <option value="0">Please select</option>
+                                        {%for i in app%}
+                                        {%if i == pay.app%}
+                                        <option value="{{i.app_id}}" selected>{{i.cust.name}}</option>
+                                        {%else%}
+                                        <option value="{{i.app_id}}">{{i.cust.name}}</option>
+                                        {%endif%}
+                                        {%endfor%}
+                                    </select></div>
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Deposite Amount </label></div>
+                                    <div class="col-12 col-md-4"><input type="number" value="{{pay.amount}}" name="amount" class="form-control"></div>
+                                </div>
+                                
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Description </label></div>
+                                    <div class="col-12 col-md-4"><textarea name="description"  id="textarea-input" rows="5" placeholder="Content..." class="form-control">{{pay.description}}</textarea></div>
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Status</label></div>
+                                    <div class="col col-md-4">
+                                        <div class="form-check">
+                                            {%if pay.status == 'Paid'%}
+                                            <div class="radio">
+                                                <label for="radio1" class="form-check-label ">
+                                                    <input type="radio" id="radio1" name="status" value="Paid" class="form-check-input" checked>Paid
+                                                </label>
+                                            </div>
+                                            <div class="radio">
+                                                <label for="radio2" class="form-check-label ">
+                                                    <input type="radio" id="radio2" name="status" value="Unpaid" class="form-check-input">Unpaid
+                                                </label>
+                                            </div>
+                                            {%else%}
+                                            <div class="radio">
+                                                <label for="radio1" class="form-check-label ">
+                                                    <input type="radio" id="radio1" name="status" value="Paid" class="form-check-input">Paid
+                                                </label>
+                                            </div>
+                                            <div class="radio">
+                                                <label for="radio2" class="form-check-label ">
+                                                    <input type="radio" id="radio2" name="status" value="Unpaid" class="form-check-input" checked>Unpaid
+                                                </label>
+                                            </div>
+                                            {%endif%}
+                                        </div>
+                                    </div>
+                                </div>
+                                <br>
+                                    <center><button type="submit" class="btn btn-info">&nbsp;Save &nbsp;</button>
+                                        <a href="/payment/"><input type="button" class="btn btn-info" value="&nbsp;Cancel&nbsp;"></a></center>
+                            </form>         
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{%endblock%}
+

@@ -1,0 +1,62 @@
+{%extends 'admin/adminbase.html'%}
+{%block demo%}
+{%load static%}
+<div class="breadcrumbs">
+    <div class="col-sm-4">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Dashboard</h1>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-8">
+        <div class="page-header float-right">
+            <div class="page-title">
+                <ol class="breadcrumb text-right">
+                    <li><a href="#">Dashboard</a></li>
+                    <li><a href="#">Products</a></li>
+                    <li><a href="/productcategory/">Product Category</a></li>
+                    <li><a href="/product/">Products</a></li>
+                    <li class="active">Product Detail</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="content mt-3">
+    <div class="animated fadeIn">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h1 align="center">Edit Product Detail </h1><br>
+                        <form action="/editproductdetail/{{prod.pro_d_id}}/" method="post" enctype="multipart/form-data" class="form-horizontal">
+                            {% csrf_token %}
+                                <div class="row form-group">
+                                    <div class="col col-md-3"></div>
+                                        <div class="col-12 col-md-9">
+                                        </div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Product Quantity</label></div>
+                                    <div class="col-12 col-md-4"><input type="text" id="text-input" name="qty" value="{{prod.quantity}}" placeholder="Quantity of Product" class="form-control" required></div>
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Product Price</label></div>
+                                    <div class="col-12 col-md-4"><input type="number" id="text-input" name="price" value="{{prod.price}}" placeholder="Price of Product" class="form-control" required></div> 
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Product  Image</label></div>
+                                    <img src="{{prod.image}}" width="150px" height="150px"><br><br>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col-12 col-md-4"><input type="file" id="file-multiple-input" name="image" class="form-control-file"></div>
+                                </div>
+                                    <center><button type="submit" class="btn btn-info">&nbsp;Save &nbsp;</button>
+                                        <a href="/productdetail/{{prod.pro.pro_id}}/"><input type="button" class="btn btn-info" value="&nbsp;Cancel&nbsp;"></a></center>
+                            </form>          
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{%endblock%}

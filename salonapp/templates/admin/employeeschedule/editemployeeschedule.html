@@ -1,0 +1,120 @@
+{%extends 'admin/adminbase.html'%}
+{%block demo%}
+{%load static%}
+<div class="breadcrumbs">
+    <div class="col-sm-4">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Dashboard</h1>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-8">
+        <div class="page-header float-right">
+            <div class="page-title">
+                <ol class="breadcrumb text-right">
+                    <li><a href="#">Dashboard</a></li>
+                    <li><a href="#">Employee</a></li>
+                    <li class="active">Employee Schedule</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="content mt-3">
+    <div class="animated fadeIn">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h1 align="center"> Edit Employee Schedule</h1><br>
+                        <form action="/editemployeeschedule/{{emps.emp_s_id}}/" method="post" enctype="multipart/form-data" class="form-horizontal">
+                            {% csrf_token %}
+                                <div class="row form-group">
+                                    <div class="col col-md-2"></div>
+                                    <div class="col col-md-8"></div>
+                                    <div class="col-12 col-md-2"></div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="select" class=" form-control-label">Employee Name</label></div>
+                                    <div class="col-12 col-md-4">
+                                        <select name="emp" class="form-control">
+                                            <option value="0">Please select</option>
+                                            {%for i in emp%}
+                                            {%if i == emps.emp%}
+                                            <option value="{{i.emp_id}}" selected>{{i.name}}</option>
+                                            {%else%}
+                                            <option value="{{i.emp_id}}">{{i.name}}</option>
+                                            {%endif%}
+                                            {%endfor%}
+                                        </select>
+                                    </div>
+                                    <div class="col col-md-2"><label for="select" class=" form-control-label">Service Name</label></div>
+                                    <div class="col-12 col-md-4">
+                                        <select name="ser" class="form-control">
+                                            <option value="0">Please select</option>
+                                            {%for i in ser%}
+                                            {%if i == emps.ser%}
+                                            <option value="{{i.ser_id}}" selected>{{i.name}}</option>
+                                            {%else%}
+                                            <option value="{{i.ser_id}}">{{i.name}}</option>
+                                            {%endif%}
+                                            {%endfor%}
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="select" class=" form-control-label">Appointment Name</label></div>
+                                    <div class="col-12 col-md-4">
+                                        <select name="app" class="form-control">
+                                            <option value="0">Please select</option>
+                                            {%for i in app%}
+                                            {%if i == emps.app%}
+                                            <option value="{{i.app_id}}" selected>{{i.cust.name}}</option>
+                                            {%else%}
+                                            <option value="{{i.app_id}}">{{i.cust.name}}</option>
+                                            {%endif%}
+                                            {%endfor%}
+                                        </select>
+                                    </div>                            
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Status</label></div>
+                                    <div class="col col-md-4">
+                                        <div class="form-check">
+                                            {%if emps.status == 'Conform'%}
+                                            <div class="radio">
+                                                <label for="radio1" class="form-check-label ">
+                                                    <input type="radio" id="radio1" name="status" value="Confirm" class="form-check-input" checked>Confirm
+                                                </label>
+                                            </div>
+                                            <div class="radio">
+                                                <label for="radio2" class="form-check-label ">
+                                                    <input type="radio" id="radio2" name="status" value="Cancel" class="form-check-input">Cancel
+                                                </label>
+                                            </div>
+                                            {%else%}
+                                            <div class="radio">
+                                                <label for="radio1" class="form-check-label ">
+                                                    <input type="radio" id="radio1" name="status" value="Conform" class="form-check-input">Conform
+                                                </label>
+                                            </div>
+                                            <div class="radio">
+                                                <label for="radio2" class="form-check-label ">
+                                                    <input type="radio" id="radio2" name="status" value="Cancel" class="form-check-input" checked>Cancel
+                                                </label>
+                                            </div>
+                                            {%endif%}
+                                        </div>
+                                    </div>
+                                </div>
+                                <br>
+                                    <center><button type="submit" class="btn btn-info">&nbsp;Save &nbsp;</button>
+                                        <a href="/employeeschedule/"><input type="button" class="btn btn-info" value="&nbsp;Cancel&nbsp;"></a></center>
+                        </form>     
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{%endblock%}
+    

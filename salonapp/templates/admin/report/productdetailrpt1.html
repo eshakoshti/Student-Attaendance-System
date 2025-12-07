@@ -1,0 +1,82 @@
+{%extends 'admin/adminbase.html'%}
+{%block demo%}
+{%load static%}
+<div class="breadcrumbs">
+    <div class="col-sm-4">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Dashboard</h1>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-8">
+        <div class="page-header float-right">
+            <div class="page-title">
+                <ol class="breadcrumb text-right">
+                    <li><a href="#">Dashboard</a></li>
+                    <li><a href="#">Reports</a></li>
+                    <li class="active">Product Detail</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="content mt-3">
+    <div class="animated fadeIn">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-body">
+                        <form action="/productdetailrpt/" method="post" enctype="multipart/form-data" class="form-horizontal">
+                            {% csrf_token %}
+                            <div class="row form-group">  
+                                <div class="col col-md-3"></div>
+                                    <div class="col-12 col-md-9">
+                                    </div>
+                            </div>
+                            <div class="row form-group">  
+                                <div class="col col-md-2"><input type="radio" name="choice" value="brand">&nbsp;Brand </div>
+                                    <div class="col-12 col-md-3">
+                                        <select name="brand" class="form-control">
+                                            <option value="0">Please select</option>
+                                            {%for i in brand%}
+                                            <option value="{{i.brand_id}}">{{i.name}}</option>
+                                            {%endfor%}
+                                        </select>
+                                    </div>
+                            </div>
+                            <div class="row form-group">  
+                                <div class="col col-md-2"><input type="radio" name="choice" value="productcategory">&nbsp;Product Category</div>
+                                    <div class="col-12 col-md-3">
+                                        <select name="procat" class="form-control">
+                                            <option value="0">Please select</option>
+                                            {%for i in procat%}
+                                            <option value="{{i.pro_cat_id}}">{{i.name}}</option>
+                                            {%endfor%}
+                                        </select>
+                                    </div>
+                            </div>
+                            <div class="row form-group">  
+                                <div class="col col-md-2"><input type="radio" name="choice" value="product">&nbsp;Product</div>
+                                    <div class="col-12 col-md-3">
+                                        <select name="product" class="form-control">
+                                            <option value="0">Please select</option>
+                                            {%for i in product%}
+                                            <option value="{{i.pro_id}}">{{i.name}}</option>
+                                            {%endfor%}
+                                        </select>
+                                    </div>
+                            </div>
+                            <div class="row form-group">  
+                                <div class="col col-md-2">
+                                <input type="submit" value="Search" class="btn btn-info">
+                                <div>
+                            </div>
+                        </form>
+                    </div>  
+                </div>  
+            </div>  
+        </div>  
+    </div>  
+{%endblock%}  
+

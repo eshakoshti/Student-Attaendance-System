@@ -1,0 +1,90 @@
+{%extends 'admin/adminbase.html'%}
+{%block demo%}
+{%load static%}
+<div class="breadcrumbs">
+    <div class="col-sm-4">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Dashboard</h1>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-8">
+        <div class="page-header float-right">
+            <div class="page-title">
+                <ol class="breadcrumb text-right">
+                    <li><a href="#">Dashboard</a></li>
+                    <li class="active">Offer</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="content mt-3">
+    <div class="animated fadeIn">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h1 align="center">Offer </h1><br>
+                        <form action="/editoffer/{{offer.offer_id}}/" method="post" enctype="multipart/form-data" class="form-horizontal">
+                            {% csrf_token %}
+                                <div class="row form-group">
+                                    <div class="col col-md-3"></div>
+                                        <div class="col-12 col-md-9">
+                                        </div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Offer Code</label></div>
+                                    <div class="col-12 col-md-4"><input type="text" id="text-input" name="code" value="{{offer.offer_code}}" placeholder="Code of Offer " class="form-control" required></div>
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Discount Persentage</label></div>
+                                    <div class="col-12 col-md-4"><input type="text" id="text-input" name="discount" value="{{offer.discount_per}}" placeholder="Discount Persentage of Offer" class="form-control" required></div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Minimum Amount</label></div>
+                                    <div class="col-12 col-md-4"><input type="number" id="text-input" name="amount" value="{{offer.min_amount}}" placeholder="Minimum Amount of Offer " class="form-control" required></div>
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Maximun Discount</label></div>
+                                    <div class="col-12 col-md-4"><input type="number" id="text-input" name="maxdiscount" value="{{offer.max_discount}}"  placeholder="Maximun Discount of Offer " class="form-control" required></div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Status</label></div>
+                                    <div class="col col-md-4">
+                                        <div class="form-check">
+                                            {%if offer.status == 'Active'%}
+                                            <div class="radio">
+                                                <label for="radio1" class="form-check-label ">
+                                                    <input type="radio" id="radio1" name="status" value="Active" class="form-check-input" checked>Active
+                                                </label>
+                                            </div>
+                                            <div class="radio">
+                                                <label for="radio2" class="form-check-label ">
+                                                    <input type="radio" id="radio2" name="status" value="Inactive" class="form-check-input">Inactive
+                                                </label>
+                                            </div>
+                                            {%else%}
+                                            <div class="radio">
+                                                <label for="radio1" class="form-check-label ">
+                                                    <input type="radio" id="radio1" name="status" value="Active" class="form-check-input">Active
+                                                </label>
+                                            </div>
+                                            <div class="radio">
+                                                <label for="radio2" class="form-check-label ">
+                                                    <input type="radio" id="radio2" name="status" value="Inactive" class="form-check-input" checked>Inactive
+                                                </label>
+                                            </div>
+                                            {%endif%}
+                                        </div>
+                                    </div>
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Offer  Image</label></div>
+                                <div class="col-12 col-md-4"><img src="{{ser.image}}" width="50%" height="50%"><br><br><input type="file" id="file-multiple-input" name="image" multiple="" class="form-control-file"></div>
+                                </div></br>
+                                    <center><button type="submit" class="btn btn-info">&nbsp;Save &nbsp;</button>
+                                        <a href="/offer/"><input type="button" class="btn btn-info" value="&nbsp;Cancel&nbsp;"></a></center>
+                            </form>          
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {%endblock%}

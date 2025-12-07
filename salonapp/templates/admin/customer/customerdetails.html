@@ -1,0 +1,100 @@
+{%extends 'admin/adminbase.html'%}
+{%block demo%}
+{%load static%}
+<div class="breadcrumbs">
+    <div class="col-sm-4">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Dashboard</h1>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-8">
+        <div class="page-header float-right">
+            <div class="page-title">
+                <ol class="breadcrumb text-right">
+                    <li><a href="#">Dashboard</a></li>
+                    <li class="active">Customer</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="content mt-3">
+    <div class="animated fadeIn">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h1 align="center">Customer Detail</h1><br>
+                        <form action="" method="post" enctype="multipart/form-data" class="form-horizontal">
+                            {% csrf_token %}
+                            <div class="row form-group">
+                                <div class="col col-md-5"></div>
+                                <div class="col col-md-2">
+                                    <img src="{{cust.profile_pic}}" width="150px" height="150px"><br><br></div>
+                                <div class="col-12 col-md-5"></div>
+                            </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Name</label></div>
+                                    <div class="col-12 col-md-4"><input type="text" id="text-input" name="name" value="{{cust.name}}" placeholder="Name of Customer" class="form-control" readonly></div>
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">DOB</label></div>
+                                    <div class="col-12 col-md-4"><input type="text" id="text-input" name="name" value="{{cust.dob}}" placeholder="Name of State" class="form-control" readonly></div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Gender</label></div>
+                                    <div class="col-12 col-md-4"><input type="text" id="text-input" name="name" value="{{cust.gender}}" placeholder="" class="form-control" readonly></div>
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Contact No</label></div>
+                                    <div class="col-12 col-md-4"><input type="text" id="text-input" name="name" value="{{cust.contact_no}}" placeholder="Name of State" class="form-control" readonly></div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Address </label></div>
+                                    <div class="col-12 col-md-4"><textarea name="description" id="textarea-input" rows="9" placeholder="Content..." class="form-control" readonly>{{cust.address}}</textarea></div>
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Area Name</label></div>
+                                    <div class="col-12 col-md-4"><input type="text" id="text-input" name="name" value="{{cust.area.name}}" placeholder="Name of State" class="form-control" readonly></div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Email Id</label></div>
+                                    <div class="col-12 col-md-4"><input type="text" id="text-input" name="name" value="{{cust.email_id}}" placeholder="Name of State" class="form-control" readonly></div>
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Password</label></div>
+                                    <div class="col-12 col-md-4"><input type="password" id="text-input" name="name" value="{{cust.password}}" placeholder="Name of State" class="form-control" readonly></div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Status</label></div>
+                                    <div class="col col-md-4">
+                                        <div class="form-check">
+                                            {%if cust.status == 'Active'%}
+                                            <div class="radio">
+                                                <label for="radio1" class="form-check-label ">
+                                                    <input type="radio" id="radio1" name="status" value="Active" class="form-check-input" checked>Active
+                                                </label>
+                                            </div>
+                                            <div class="radio">
+                                                <label for="radio2" class="form-check-label ">
+                                                    <input type="radio" id="radio2" name="status" value="Inactive" class="form-check-input">Inactive
+                                                </label>
+                                            </div>
+                                            {%else%}
+                                            <div class="radio">
+                                                <label for="radio1" class="form-check-label ">
+                                                    <input type="radio" id="radio1" name="status" value="Active" class="form-check-input">Active
+                                                </label>
+                                            </div>
+                                            <div class="radio">
+                                                <label for="radio2" class="form-check-label ">
+                                                    <input type="radio" id="radio2" name="status" value="Inactive" class="form-check-input" checked>Inactive
+                                                </label>
+                                            </div>
+                                            {%endif%}
+                                        </div>
+                                    </div>
+                                </div></br>
+                                <center><a href="/customer/"><input type="button" class="btn btn-info" value="&nbsp;Back&nbsp;"></a></center>
+                        </form>            
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{%endblock%}

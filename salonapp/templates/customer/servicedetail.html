@@ -1,0 +1,64 @@
+{%extends 'customer/customerbase.html'%}
+{%block demo%}
+<div class="container-fluid bg-secondary mb-5">
+    <div class="d-flex flex-column align-items-center justify-content-center" style="min-height: 300px">
+        <h1 class="font-weight-semi-bold text-uppercase mb-3">Service Details</h1>
+        <div class="d-inline-flex">
+            <p class="m-0"><a href=""><h5>Home</h5></a></p>
+            <p class="m-0 px-2">-</p>
+            <p class="m-0"><h5>Service Details</h5></p>
+        </div>
+    </div>
+</div>
+<div class="container-fluid py-5">
+    <form action="/saveservicecart/{{ser1.ser_id}}/" method="post">
+        {% csrf_token %}
+    <div class="row px-xl-5">
+        <div class="col-lg-5 pb-5">
+            <div id="product-carousel" class="carousel slide" data-ride="carousel">
+                <div class="carousel-inner border">
+                    <div class="carousel-item active">
+                        <img class="w-100 h-100" src="{{ser1.image}}" alt="Image">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 pb-5">
+            <h3 class="font-weight-semi-bold">{{ser1.name}}</h3>
+            <h3 class="font-weight-semi-bold mb-4">{{ser1.price}}</h3>
+            <input type="number" name="price" value="{{ser1.price}}" hidden>
+            <p class="mb-4"><h5>{{ser1.description}}</h5></p>
+            {%if ser1.duration == None%}
+            <p class="mb-4"></p>
+            {%else%}
+            <p class="mb-4"><h5>Duration:{{ser1.duration}}</h5></p>
+            {%endif%}
+            
+            <div class="d-flex align-items-center mb-4 pt-2">
+                <div class="input-group quantity mr-3" style="width: 130px;">
+                    <div class="input-group-btn">
+                        <button type="button" class="btn btn-primary btn-minus" >
+                        <i class="fa fa-minus"></i>
+                        </button>
+                    </div>
+                    <input type="text" name="quantity" class="form-control bg-secondary text-center" value="{{oldqty}}">
+                    <div class="input-group-btn">
+                        <button type="button" class="btn btn-primary btn-plus">
+                            <i class="fa fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary px-3"><i class="fa fa-shopping-cart mr-1"></i> Add To Cart</button>
+            </div>
+            <h6 class="d-flex align-items-center mb-4 pt-2">
+                {{msg}}
+            </h6>
+        </form>
+            
+        </div>
+    </div>
+    
+</div>
+{%endblock%}

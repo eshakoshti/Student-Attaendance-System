@@ -1,0 +1,91 @@
+{%extends 'admin/adminbase.html'%}
+{%block demo%}
+{%load static%}
+<div class="breadcrumbs">
+    <div class="col-sm-4">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Dashboard</h1>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-8">
+        <div class="page-header float-right">
+            <div class="page-title">
+                <ol class="breadcrumb text-right">
+                    <li><a href="#">Dashboard</a></li>
+                    <li class="active">Suppier</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="content mt-3">
+    <div class="animated fadeIn">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h1 align="center"> Edit Supplier</h1><br>
+                        <form action="/editsupplier/{{sup.sup_id}}/" method="post" enctype="multipart/form-data" class="form-horizontal">
+                            {% csrf_token %}
+                                <div class="row form-group">
+                                    <div class="col col-md-3"></div>
+                                        <div class="col-12 col-md-9">
+                                        </div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Contact Name</label></div>
+                                    <div class="col-12 col-md-4"><input type="text" id="text-input" name="name" value="{{sup.contact_name}}" placeholder="Name of Contact" class="form-control" readonly></div>
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Gender</label></div>
+                                    <div class="col-12 col-md-4"><input type="text" id="text-input" name="gender" value="{{sup.gender}}" class="form-control" readonly></div></div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Contact No</label></div>
+                                    <div class="col-12 col-md-4"><input type="number" id="text-input" name="contactno" value="{{sup.contact_no}}" pattern="[0=9]{10}" placeholder="Contact No of Supplier" class="form-control" ></div>
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Email Id</label></div>
+                                    <div class="col-12 col-md-4"><input type="email" id="text-input" name="email" value="{{sup.email_id}}" placeholder="Email Id of Supplier" class="form-control" ></div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Company Name</label></div>
+                                    <div class="col-12 col-md-4"><input type="text" id="text-input" name="cname" value="{{sup.company_name}}" placeholder="Email Id of Supplier" class="form-control"  readonly></div>
+                                    {% comment %} <div class="col-12 col-md-4">
+                                        <select name="cname" class="form-control" required>
+                                            <option value="0">Please select</option>
+                                            {%for i in brand%}
+                                            {%if i == sup.company_name%}
+                                            <option value="{{i.brand_id}}" selected>{{i.name}}</option>
+                                            {%else%}
+                                            <option value="{{i.brand_id}}">{{i.name}}</option>
+                                            {%endif%}
+                                            {%endfor%}
+                                        </select>
+                                    </div> {% endcomment %}
+                                    <div class="col col-md-2"><label for="select" class=" form-control-label">Area Name</label></div>
+                                        <div class="col-12 col-md-4">
+                                            <select name="area" class="form-control" required>
+                                                <option value="0">Please select</option>
+                                                {%for i in area%}
+                                                {%if i == sup.area%}
+                                                <option value="{{i.pincode}}" selected>{{i.name}}</option>
+                                                {%else%}
+                                                <option value="{{i.pincode}}">{{i.name}}</option>
+                                                {%endif%}
+                                                {%endfor%}
+                                            </select>
+                                        </div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Address</label></div>
+                                    <div class="col-12 col-md-4"><textarea name="address" id="textarea-input" rows="9" placeholder="Address" class="form-control" required>{{sup.address}}</textarea></div>
+                                </div>
+                                <br>
+                                    <center><button type="submit" class="btn btn-info">&nbsp;Save &nbsp;</button>
+                                        <a href="/supplier/"><input type="button" class="btn btn-info" value="&nbsp;Cancel&nbsp;"></a></center>
+                            </form>       
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{%endblock%}

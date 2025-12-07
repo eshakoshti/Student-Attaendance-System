@@ -1,0 +1,70 @@
+{%extends 'admin/adminbase.html'%}
+{%block demo%}
+{%load static%}
+<div class="breadcrumbs">
+    <div class="col-sm-4">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Dashboard</h1>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-8">
+        <div class="page-header float-right">
+            <div class="page-title">
+                <ol class="breadcrumb text-right">
+                    <li><a href="#">Dashboard</a></li>
+                    <li><a href="#">Order</a></li>
+                    <li class="active">Purchase Order</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="content mt-3">
+    <div class="animated fadeIn">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h1 align="center">Edit Purchase Order Detail</h1>
+                        <form action="/editpurchaseorderdetail/{{purd.pur_d_id}}/" method="post" enctype="multipart/form-data" class="form-horizontal">
+                            {% csrf_token %}
+                            <div class="row form-group">  
+                                <div class="col col-md-3"></div>
+                                    <div class="col-12 col-md-9">
+                                    </div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="select" class=" form-control-label">Product Name</label></div>
+                                        <div class="col-12 col-md-4">
+                                            <select name="prod" class="form-control" required>
+                                                <option value="0">Please select</option>
+                                                {%for i in prod%}
+                                                {%if i == purd.pro_d%}
+                                                <option value="{{i.pro_d_id}}" selected>{{i.pro.name}}{{i.quantity}}</option>
+                                                {%else%}
+                                                <option value="{{i.pro_d_id}}">{{i.pro.name}}</option>
+                                                {%endif%}
+                                                {%endfor%}
+                                            </select>
+                                        </div>
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Product Quantity</label></div>
+                                    <div class="col-12 col-md-4"><input type="number" id="text-input" name="qty" value="{{purd.quantity}}" placeholder="Quantity of Product" class="form-control" required></div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Price</label></div>
+                                    <div class="col-12 col-md-4"><input type="number" id="text-input" name="price" value="{{purd.price}}" placeholder="Price of Product" class="form-control" required></div>
+                                    
+                                </div>
+                                <br>
+                                    <center><button type="submit" class="btn btn-info">&nbsp;Save &nbsp;</button>
+                                        <a href="/purchaseorderdetail/{{purd.pur.pur_id}}/ "><input type="button" class="btn btn-info" value="&nbsp;Cancel&nbsp;"></a></center>
+                            </div>            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{%endblock%}

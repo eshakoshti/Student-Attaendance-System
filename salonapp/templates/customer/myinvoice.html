@@ -1,0 +1,158 @@
+{%load static%}
+<!doctype html>
+<html class="no-js" lang="">
+
+<head>
+  <meta charset="utf-8">
+  <title>Kult Salon</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="{% static 'admin/images/images.jpeg' %}" rel="icon">
+  <link rel="stylesheet" href="{%static 'customer/invoice/web/modern-normalize.css' %}">
+  <link rel="stylesheet" href="{%static 'customer/invoice/web/web-base.css' %}">
+  <link rel="stylesheet" href="{%static 'customer/invoice/invoice.css' %}">
+  <script type="text/javascript" src="{%static 'customer/invoice/web/scripts.js' %}"></script>
+</head>
+<body>
+
+<div class="web-container">
+
+  <div class="page-container">
+    Page
+    <span class="page"></span>
+    of
+    <span class="pages"></span>
+  </div>
+  
+  <div class="logo-container">
+    <img
+      style="height: 80px;width: 100px"
+      src="{%static 'customer/invoice/img/images.jpeg/' %}"
+    >
+  </div>
+  
+  <table class="invoice-info-container">
+    <tr>
+      <td rowspan="2" class="client-name">
+        Client Name
+      </td>
+      <td>
+        {{invo.app.cust.name}}
+      </td>
+    </tr>
+    <tr>
+      <td>
+        104/105-A, Radhe kishan villa complex
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Invoice Date: <strong>{{invo.date}}</strong>
+      </td>
+      <td>
+        opp. Topaz restaurant, Isanpur-43, A 'bad.
+
+      </td>
+    </tr>
+    <tr>
+      <td>
+        Invoice No: <strong>{{invo.inv_id}}</strong>
+      </td>
+      <td>
+        chirag@gmail.com
+      </td>
+    </tr>
+  </table>
+  
+  
+  <table class="line-items-container">
+    <thead>
+      <tr>
+        <th class="heading-description">Description</th>
+        <th class="heading-quantity">Qty</th>
+        <th class="heading-price">Price</th>
+        <th class="heading-subtotal">Subtotal</th>
+      </tr>
+    </thead>
+    <tbody>
+      {%for i in invod%}
+      <tr>
+        <td>{{i.app_ser.ser.name}}{{i.app_pac_field.pac.name}}</td>
+        <td>{{i.app_ser.quantity}}{{i.app_pac_field.quantity}}</td>
+        <td class="right">{{i.price}}</td>
+        <td class="bold">{% widthratio i.app_ser.quantity 1 i.price%}{% widthratio i.app_pac_field.quantity 1 i.price%}</td>
+      </tr>
+      {%endfor%}
+      {%if invo.offer_field == none%}
+      <tr></tr>
+      {%else%}
+      <tr>
+        <td >{{invo.offer_field.offer_code}} Offer</td>
+        <td></td>
+        <td></td>
+        <td>{{invo.discount}}</td>
+      </tr>
+      {%endif%}
+      {% comment %} <tr>
+        <td>4</td>
+        <td>Green medium widgets</td>
+        <td class="right">$10.00</td>
+        <td class="bold">$40.00</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td>Red small widgets with logo</td>
+        <td class="right">$7.00</td>
+        <td class="bold">$35.00</td>
+      </tr> {% endcomment %}
+    </tbody>
+  </table>
+  
+  
+  <table class="line-items-container has-bottom-border">
+    <thead>
+      <tr>
+        <th></th>
+        <th></th>
+        <th>Total Due</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="payment-info">
+          <div>
+            <strong></strong>
+          </div>
+          <div>
+             <strong></strong>
+          </div>
+        </td>
+        <td class="large"></td>
+        {%if invo.amount == none%}
+        <td class="large total">{{invo.net_price}}</td>
+        {%else%}
+        <td class="large total">{{invo.amount}}</td>
+        {%endif%}
+      </tr>
+    </tbody>
+  </table>
+  
+  <div class="footer">
+    <div class="footer-info">
+      <span>chirag@gmail.com</span> |
+      <span>9712690099</span> |
+      {% comment %} <span>useanvil.com</span> {% endcomment %}
+    </div>
+    <div class="footer-thanks">
+      {% comment %} <img src="https://github.com/anvilco/html-pdf-invoice-template/raw/main/img/heart.png" alt="heart"> {% endcomment %}
+      <span>Thank you!</span>
+    </div>
+  </div>
+  
+
+</div>
+
+{% comment %} <script type="text/javascript">
+  load(document.querySelector('.web-container'), './invoice.html');
+</script> {% endcomment %}
+
+</body></html>

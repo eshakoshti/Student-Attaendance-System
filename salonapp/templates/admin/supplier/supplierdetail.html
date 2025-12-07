@@ -1,0 +1,67 @@
+{%extends 'admin/adminbase.html'%}
+{%block demo%}
+{%load static%}
+<div class="breadcrumbs">
+    <div class="col-sm-4">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Dashboard</h1>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-8">
+        <div class="page-header float-right">
+            <div class="page-title">
+                <ol class="breadcrumb text-right">
+                    <li><a href="#">Dashboard</a></li>
+                    <li class="active">Supplier</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="content mt-3">
+    <div class="animated fadeIn">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h1 align="center">Supplier Detail</h1>
+                        <form action="" method="post" enctype="multipart/form-data" class="form-horizontal">
+                            {% csrf_token %}
+                                <div class="row form-group">
+                                    <div class="col col-md-3"></div>
+                                        <div class="col-12 col-md-9">
+                                        </div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Contact Name</label></div>
+                                    <div class="col-12 col-md-4"><input type="text" id="text-input" name="name" value="{{sup.contact_name}}" placeholder="Name of State" class="form-control" readonly></div>
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Contact No</label></div>
+                                    <div class="col-12 col-md-4"><input type="text" id="text-input" name="contactno" value="{{sup.contact_no}}" placeholder="Name of State" class="form-control" readonly></div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Gender</label></div>
+                                    <div class="col-12 col-md-4"><input type="text" id="text-input" name="gender" value="{{sup.gender}}" placeholder="Name of State" class="form-control" readonly></div>
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Email Id</label></div>
+                                    <div class="col-12 col-md-4"><input type="text" id="text-input" name="email" value="{{sup.email_id}}" placeholder="Name of State" class="form-control" readonly></div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Company Name </label></div>
+                                    <div class="col-12 col-md-4"><input type="text" id="text-input" name="cname" value="{{sup.company_name}}" placeholder="Name of State" class="form-control" readonly></div>
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Area Name</label></div>
+                                    <div class="col-12 col-md-4"><input type="text" id="text-input" name="area" value="{{sup.area.name}}" placeholder="Name of State" class="form-control" readonly></div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Address</label></div>
+                                    <div class="col-12 col-md-4"><textarea name="address" id="textarea-input" rows="9" placeholder="Content..." class="form-control" readonly>{{sup.address}}</textarea></div>
+                                </div><br>
+                                <center> <a href="/supplier/"><input type="button" class="btn btn-info" value="&nbsp;Back&nbsp;"></a></center>
+                        </form>            
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{%endblock%}

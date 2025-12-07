@@ -1,0 +1,148 @@
+{%extends 'customer/customerbase.html'%}
+{%block demo%}
+<div class="container-fluid bg-secondary mb-5">
+    <div class="d-flex flex-column align-items-center justify-content-center" style="min-height: 300px">
+        <h1 class="font-weight-semi-bold text-uppercase mb-3">My Profile</h1>
+        <div class="d-inline-flex">
+            <p class="m-0"><a href=""><h5>Home</h5></a></p>
+            <p class="m-0 px-2">-</p>
+            <p class="m-0"><h5>My Profile</h5></p>
+        </div>
+    </div>
+</div>
+<div class="container-fluid py-5">
+    <div class="row px-xl-5">
+        <div class="col-lg-5 pb-5">
+            <div id="product-carousel" class="carousel slide" data-ride="carousel">
+                <div class="carousel-inner border">
+                    <div class="carousel-item active">
+                        <img class="w-80 h-80" src="{{cust.profile_pic}}" alt="Image" >
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-7 pb-5">
+          <form action="/custsave/{{cust.cust_id}}/" method="post" enctype="multipart/form-data" novalidate="novalidate">
+        
+            <div class="contact-form">
+                <div id="success"></div>
+                {% csrf_token %}
+                    <div class="row px-xl-5">
+                        <div class="col-lg-3 mb-5">
+                          <label for="text-input" class=" form-control-label">Name</label>
+                        </div>
+                       <div class="col-lg-6 mb-5">
+                        <input type="text" class="form-control" id="name" name="name" value="{{cust.name}}" placeholder="Enter your Name"
+                            required="required" data-validation-required-message=" Enter your Name" />
+                        <p class="help-block text-danger"></p>
+                       </div>
+                    </div>
+                    {% comment %} <div class="row px-xl-5">
+                        <div class="col-lg-3 mb-5">
+                        <label for="text-input" class=" form-control-label">Gender</label>
+                        </div>
+                        <div class="col-lg-6 mb-5">
+                          {%if cust.gender == 'Male'%}
+                          <input type="radio" id="radio1" name="gender" value="Male" class="" checked>Male&nbsp;&nbsp;&nbsp;
+                          <input type="radio" id="radio1" name="gender" value="Male" class="">Female
+                          {%else%}
+                          <input type="radio" id="radio1" name="gender" value="Male" class="" >Male&nbsp;&nbsp;&nbsp;
+                          <input type="radio" id="radio1" name="gender" value="Male" class="" checked>Female
+                          {%endif%}
+                          <p class="help-block text-danger"></p>
+                       </div> {% endcomment %}
+                    </div>
+                    {% comment %} <div class="row px-xl-5">
+                        <div class="col-lg-3 mb-5">
+                        <label for="text-input" class=" form-control-label">DOB</label>
+                        </div>
+                        <div class="col-lg-6 mb-5">
+                          <input type="date" class="form-control" id="dob" name="dob" value="{{cust.dob|date:'Y-m-d' }}" placeholder="Enter your Birthdate"
+                              required="required" data-validation-required-message=" Enter your Birthdate" />
+                          <p class="help-block text-danger"></p>
+                         </div>
+                    </div> {% endcomment %}
+                    <div class="row px-xl-5">
+                        <div class="col-lg-3 mb-5">
+                        <label for="text-input" class=" form-control-label">Contact No</label>
+                        </div>
+                       <div class="col-lg-6 mb-5">
+                        <input type="tel" class="form-control" id="contact" name="contactno" value="{{cust.contact_no}}" placeholder="Enter your Mobile No"
+                            required="required" pattern="[0-9]{10}" data-validation-required-message=" Enter your Mobile No" />
+                        <p class="help-block text-danger"></p>
+                       </div>
+                    </div>
+                    <div class="row px-xl-5">
+                        <div class="col-lg-3 mb-5">
+                        <label for="text-input" class=" form-control-label">Email Id</label>
+                        </div>
+                       <div class="col-lg-6 mb-5">
+                        <input type="email" class="form-control" id="email" name="email" value="{{cust.email_id}}" placeholder="Enter your Email Id"
+                            required="required" data-validation-required-message=" Enter your Email Id"/>
+                        <p class="help-block text-danger"></p>
+                       </div>
+                    </div>
+                    <div class="row px-xl-5">
+                        <div class="col-lg-3 mb-5">
+                        <label for="text-input" class=" form-control-label">Address</label>
+                        </div>
+                       <div class="col-lg-6 mb-5">
+                        <textarea class="form-control" cols="30" rows="3" id="address" name="address" placeholder="Enter your Address"
+                            required="required" data-validation-required-message=" Enter your Address">{{cust.address}}</textarea>
+                        <p class="help-block text-danger"></p>
+                       </div>
+                    </div>
+                    <div class="row px-xl-5">
+                        <div class="col-lg-3 mb-5">
+                        <label for="text-input" class=" form-control-label">Area</label>
+                        </div>
+                       <div class="col-lg-6 mb-5">
+                        <select name="area" class="form-control" required="required"  data-validation-required-message=" Select your Area">
+                            <option value="0">Please select your Area</option>
+                            {%for i in area%}
+                            {%if i == cust.area%}
+                            <option value="{{i.pincode}}" selected>{{i.name}}</option>
+                            {%else%}
+                            <option value="{{i.pincode}}">{{i.name}}</option>
+                            {%endif%}
+                            {%endfor%}
+                        </select>
+                        <p class="help-block text-danger"></p>
+                       </div>
+                    </div>
+                    <div class="row px-xl-5">
+                        <div class="col-lg-3 mb-5">
+                        <label for="text-input" class=" form-control-label">Password</label>
+                        </div>
+                       <div class="col-lg-6 mb-5">
+                        <input type="password" class="form-control"  name="password" value="{{cust.password}}" placeholder="Enter your password"
+                            required="required" data-validation-required-message=" Enter your Email Id"/>
+                        <p class="help-block text-danger"></p>
+                       </div>
+                    </div>
+                    <div class="row px-xl-5">
+                        <div class="col-lg-3  mb-5">
+                          <label for="text-input" class=" form-control-label">Profile Picture</label>
+                        </div>
+                       <div class="col-lg-6 mb-5">
+                        <input type="file" name="image">
+                        <p class="help-block text-danger"></p>
+                       </div>
+                    </div>
+                    
+                    <div class="row px-xl-5">
+                        <div class="col-lg-5 mb-5">
+                        </div>
+                        <button class="btn btn-primary py-2 px-4" type="submit" id="sendMessageButton">Update</button>
+                    </div>
+                
+                
+            </div>
+        
+          </form>
+        </div>
+    </div>
+  
+</div>
+{%endblock%}

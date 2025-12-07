@@ -1,0 +1,123 @@
+{%extends 'admin/adminbase.html'%}
+{%block demo%}
+{%load static%}
+<div class="breadcrumbs">
+    <div class="col-sm-4">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Dashboard</h1>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-8">
+        <div class="page-header float-right">
+            <div class="page-title">
+                <ol class="breadcrumb text-right">
+                    <li><a href="#">Dashboard</a></li>
+                    <li><a href="#">Order</a></li>
+                    <li class="active">Sell Order</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="content mt-3">
+    <div class="animated fadeIn">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h1 align="center">Edit Sell Order </h1><br>
+                        <form action="/editsellorder/{{sell.sell_id}}/" method="post" enctype="multipart/form-data" class="form-horizontal">
+                            {% csrf_token %}
+                            <div class="row form-group">  
+                                <div class="col col-md-3"></div>
+                                    <div class="col-12 col-md-9">
+                                    </div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="select" class=" form-control-label">Customer Name</label></div>
+                                    <div class="col-12 col-md-4"><input type="text" id="text-input" name="name" value="{{sell.cust.name}}" placeholder="Name of Customer" class="form-control" readonly></div>
+  
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Date</label></div>
+                                    <div class="col-12 col-md-4"><input type="text" id="text-input" name="date" value="{{sell.date}}" placeholder="Date of Product" class="form-control" readonly></div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Offer Name</label></div>
+                                    <div class="col-12 col-md-4"><input type="text" id="text-input" name="offer" value="{{sell.offer_field.offer_code}}" class="form-control" readonly></div>
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Track URl</label></div>
+                                    <div class="col-12 col-md-4"><input type="text" id="text-input" name="url" value="{{sell.track_url}}" class="form-control" ></div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Price</label></div>
+                                    <div class="col-12 col-md-4"><input type="number" id="text-input" name="price" value="{{sell.net_price}}" class="form-control" readonly></div>
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Amount</label></div>
+                                    <div class="col-12 col-md-4"><input type="number" id="text-input" name="amount" value="{{sell.amount}}" class="form-control" readonly></div>
+                                </div>
+                                <div class="row form-group">          
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Status</label></div>
+                                    <div class="col col-md-4">
+                                        <div class="form-check">
+                                            {%if sell.status == 'Confirm'%}
+                                            <div class="radio">
+                                                <label for="radio1" class="form-check-label ">
+                                                    <input type="radio" name="status" value="Confirm" class="form-check-input" checked>Confirm
+                                                </label>
+                                            </div>
+                                            <div class="radio">
+                                                <label for="radio2" class="form-check-label ">
+                                                    <input type="radio" name="status" value="Cancel" class="form-check-input">Cancel
+                                                </label>
+                                            </div>
+                                            <div class="radio">
+                                                <label for="radio2" class="form-check-label ">
+                                                    <input type="radio" name="status" value="Pending" class="form-check-input" >Pending
+                                                </label>
+                                            </div>
+                                            {%elif sell.status == 'Cancel'%}
+                                            <div class="radio">
+                                                <label for="radio1" class="form-check-label ">
+                                                    <input type="radio"  name="status" value="Confirm" class="form-check-input">Confirm
+                                                </label>
+                                            </div>
+                                            <div class="radio">
+                                                <label for="radio2" class="form-check-label ">
+                                                    <input type="radio" name="status" value="Cancel" class="form-check-input" checked>Cancel
+                                                </label>
+                                            </div>
+                                            <div class="radio">
+                                                <label for="radio2" class="form-check-label ">
+                                                    <input type="radio"  name="status" value="Pending" class="form-check-input">Pending
+                                                </label>
+                                            </div>
+                                            {%else%}
+                                            <div class="radio">
+                                                <label for="radio1" class="form-check-label ">
+                                                    <input type="radio"  name="status" value="Confirm" class="form-check-input">Confirm
+                                                </label>
+                                            </div>
+                                            <div class="radio">
+                                                <label for="radio2" class="form-check-label ">
+                                                    <input type="radio"  name="status" value="Cancel" class="form-check-input">Cancel
+                                                </label>
+                                            </div>
+                                            <div class="radio">
+                                                <label for="radio2" class="form-check-label ">
+                                                    <input type="radio"  name="status" value="Pending" class="form-check-input" checked>Pending
+                                                </label>
+                                            </div>
+                                            {%endif%}
+                                        </div>
+                                    </div>
+                                </div>
+                                <br>
+                                    <center><button type="submit" class="btn btn-info">&nbsp;Save &nbsp;</button>
+                                        <a href="/sellorder/"><input type="button" class="btn btn-info" value="&nbsp;Cancel&nbsp;"></a></center>
+                            </div>            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {%endblock%}

@@ -1,0 +1,74 @@
+{%extends 'customer/customerbase.html'%}
+{%block demo%}
+{%load static%}
+<div class="container-fluid bg-secondary mb-5">
+  <div class="d-flex flex-column align-items-center justify-content-center" style="min-height: 300px">
+      <h1 class="font-weight-semi-bold text-uppercase mb-3">My Appointment Invoices</h1>
+      <div class="d-inline-flex">
+          <p class="m-0"><a href=""><h5>Home</h5></a></p>
+          <p class="m-0 px-2">-</p>
+          <p class="m-0"><h5>My Appointment Invoices</h5></p>
+      </div>
+  </div>
+</div>
+<div class="container-fluid pt-5">
+  <div class="row px-xl-5">
+    <div class="col-lg-12">
+      {%for a in invo%}
+      <div class="card border-secondary mb-5">
+          <div class="card-body">
+              <h5 class="font-weight-medium mb-3"><font color="#ba6a62">{{a.date}} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Quantity</font>
+                <a href="/myinvoice/{{a.inv_id}}/"><img align="right" src="{%static 'customer/img/print.png' %}"></a></h5>              
+              {%for i in invod%}
+              {%if i.inv_id == a%}
+              <div class="d-flex justify-content-between">
+                <table width="100%">
+                  <tr>
+                  <td width="800px" height="35px">{{i.app_ser.ser.name}}{{i.app_pac_field.pac.name}}</td>
+                  <td width="600">{{i.app_ser.quantity}}{{i.app_pac_field.quantity}}</td>
+                  <td>{{i.price}}</td>
+                  </tr>
+                </table>
+              </div>
+              {%endif%}
+              {%endfor%}
+             <div class="d-flex justify-content-between">
+              <p>Offer-Discount</p>
+              {%if a.discount == None%}
+                <p>-</p>
+              {%else%}
+              <p>{{a.discount}}</p>
+              {%endif%}
+            </div> 
+            <div class="d-flex justify-content-between">
+              <p>Net Price</p>
+              <p>{{a.net_price}}</p>
+            </div>  
+            {% comment %} {%if a.inv_id == pay.inv%}
+            <div class="d-flex justify-content-between">
+              <p>status</p>
+              <p>{{ pay.status }}</p>
+            </div> 
+            {%endif%} {% endcomment %}
+          </div>
+          <div class="card-footer border-secondary bg-transparent">
+            <div class="d-flex justify-content-between mt-2">
+                <h5 class="font-weight-bold">Total Amount</h5>
+                {%if a.amount == None %}
+                  <h5 class="font-weight-bold">{{a.net_price}}</h5>
+                {%else%}
+                  <h5 class="font-weight-bold">{{a.amount}}</h5>
+                {%endif%}
+            </div>
+          </div>
+      </div>
+      {%endfor%} 
+  </div>
+</div>
+{%endblock%}
+

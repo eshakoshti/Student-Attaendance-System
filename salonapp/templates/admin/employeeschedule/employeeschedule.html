@@ -1,0 +1,128 @@
+{%extends 'admin/adminbase.html'%}
+{%block demo%}
+{%load static%}
+<div class="breadcrumbs">
+    <div class="col-sm-4">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Dashboard</h1>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-8">
+        <div class="page-header float-right">
+            <div class="page-title">
+                <ol class="breadcrumb text-right">
+                    <li><a href="#">Dashboard</a></li>
+                    <li><a href="#">Employee</a></li>
+                    <li class="active">Employee Schedule</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="content mt-3">
+    <div class="animated fadeIn">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h1 align="center">Employee Schedule</h1>
+                        <table id="bootstrap-data-table-export" class="table table-striped table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Id</th>
+                                    <th>Datetime</th>
+                                    <th>Employee Name</th>
+                                    <th>Service Name</th>
+                                    <th width="100px">Customer Name</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                                </thead>
+                            <tbody>
+                                {%for i in emps%}
+                                <tr>
+                                    <td>{{i.emp_s_id}}</td>
+                                    <td>{{i.app.datetime}}</td>
+                                    <td>{{i.emp.name}}</td>
+                                    <td>{{i.ser.name}}</td>
+                                    <td>{{i.app.cust.name}}</td>
+                                    <td>{{i.status}}</td>
+                                    <td>
+                                        <a href="/editemployeeschedule/{{i.emp_s_id}}/"><img src="{%static 'admin/images/3.png' %}" alt="Edit"></a>&nbsp;&nbsp;&nbsp;&nbsp;
+                                        <a href="/deleteemployeeschedule/{{i.emp_s_id}}/" onclick="return confirm('Do you want to delete this data?')"><img src="{%static 'admin/images/delete.png' %}" alt="Edit"></a>
+                                    </td>
+                                </tr>
+                                {%endfor%}
+                            </tbody>
+                        </table>     
+                        <div class="card-header">
+                            <h1 align="center"> Add Employee Schedule</h1>
+                        </div>
+                        <form action="/addemployeeschedule/" method="post" enctype="multipart/form-data" class="form-horizontal">
+                            {% csrf_token %}
+                                <div class="row form-group">
+                                    <div class="col col-md-2"></div>
+                                    <div class="col col-md-8"></div>
+                                    <div class="col-12 col-md-2"></div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="select" class=" form-control-label">Employee Name</label></div>
+                                    <div class="col-12 col-md-4">
+                                        <select name="emp" class="form-control">
+                                            <option value="0">Please select</option>
+                                            {%for i in emp%}
+                                            <option value="{{i.emp_id}}">{{i.name}}</option>
+                                            {%endfor%}
+                                        </select>
+                                    </div>
+                                    <div class="col col-md-2"><label for="select" class=" form-control-label">Service Name</label></div>
+                                    <div class="col-12 col-md-4">
+                                        <select name="ser" class="form-control">
+                                            <option value="0">Please select</option>
+                                            {%for i in ser%}
+                                            <option value="{{i.ser_id}}">{{i.name}}</option>
+                                            {%endfor%}
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="select" class=" form-control-label">Customer Name</label></div>
+                                    <div class="col-12 col-md-4">
+                                        <select name="app" class="form-control">
+                                            <option value="0">Please select</option>
+                                            {%for i in app%}
+                                            <option value="{{i.app_id}}">{{i.cust.name}}</option>
+                                            {%endfor%}
+                                        </select>
+                                    </div>                            
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Status</label></div>
+                                    <div class="col col-md-4">
+                                        <div class="form-check">
+                                            <div class="radio">
+                                                <label for="radio1" class="form-check-label ">
+                                                    <input type="radio" id="radio1" name="status" value="Confirm" class="form-check-input">Confirm
+                                                </label>
+                                            </div>
+                                            <div class="radio">
+                                                <label for="radio2" class="form-check-label ">
+                                                    <input type="radio" id="radio2" name="status" value="Cancel" class="form-check-input">Cancel 
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <br>
+                                <div class="card-footer">
+                                    <center><button type="submit" class="btn btn-info">&nbsp;Save &nbsp;</button></center>
+                                </div>
+                        </form>     
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{%endblock%}
+    

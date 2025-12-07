@@ -1,0 +1,30 @@
+<h1 align="center">Product Detail </h1>
+
+<table align="center" border="3px" width="90%">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Brand</th>
+            <th>Product Category</th>
+            <th>Product Name</th>
+            <th>Product Quantity</th>
+            <th>Price</th>
+            <th>Description</th>
+            <th>Image</th>
+        </tr>
+    </thead>
+    <tbody>
+        {%for p in prod%}
+        <tr>
+            <td>{{p.pro_d_id}}</td>
+            <td>{{p.pro.brand.name}}</td>
+            <td>{{p.pro.pro_cat.name}}</td>
+            <td>{{p.pro.name}}</td>
+            <td>{{p.quantity}}</td>
+            <td>{{p.price}}</td>
+            <td>{{p.pro.description}}</td>
+            <td><img src="{{p.image}}" height="50px" width="100px"></td>
+        </tr>
+        {%endfor%}
+    </tbody>
+</table>

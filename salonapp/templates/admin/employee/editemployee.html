@@ -1,0 +1,115 @@
+{%extends 'admin/adminbase.html'%}
+{%block demo%}
+{%load static%}
+<div class="breadcrumbs">
+    <div class="col-sm-4">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Dashboard</h1>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-8">
+        <div class="page-header float-right">
+            <div class="page-title">
+                <ol class="breadcrumb text-right">
+                    <li><a href="#">Dashboard</a></li>
+                    <li class="active">Employee</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="content mt-3">
+    <div class="animated fadeIn">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h1 align="center">Edit Employee </h1><br>
+                        <form action="/editemployee/{{emp.emp_id}}/" method="post" enctype="multipart/form-data" class="form-horizontal">
+                            {% csrf_token %}
+                                <div class="row form-group">
+                                    <div class="col col-md-5"></div>
+                                    <div class="col col-md-2"><img src="{{emp.profile_pic}}" width="150px" height="150px"><br><br></div>
+                                    <div class="col-12 col-md-5"></div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Name</label></div>
+                                    <div class="col-12 col-md-4"><input type="text" id="text-input" name="name" value="{{emp.name}}"  placeholder="Name of Employee" class="form-control" readonly></div>
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">DOB</label></div>
+                                    <div class="col-12 col-md-4"><input type="text" id="text-input" name="dob" value="{{emp.dob}}" placeholder="DOB of Employee" class="form-control" readonly></div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Gender</label></div>
+                                    <div class="col-12 col-md-4"><input type="text" id="text-input" name="name" value="{{emp.gender}}" placeholder="Name of State"  class="form-control" readonly></div>
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Contact No</label></div>
+                                    <div class="col-12 col-md-4"><input type="tel" id="text-input" name="contactno" value="{{emp.contact_no}}" pattern="[0-9]{10}" placeholder="Contact no of Employee" class="form-control" required></div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Address </label></div>
+                                    <div class="col-12 col-md-4"><textarea name="address"  id="textarea-input" rows="9" placeholder="Content..." class="form-control" required>{{emp.address}}</textarea></div>
+                                    <div class="col col-md-2"><label for="select" class=" form-control-label">Area Name</label></div>
+                                    <div class="col-12 col-md-4">
+                                        <select name="area" class="form-control">
+                                            <option value="0">Please select</option>
+                                            {%for i in area%}
+                                            {%if i == emp.area%}
+                                            <option value="{{i.pincode}}" selected>{{i.name}}</option>
+                                            {%else%}
+                                            <option value="{{i.pincode}}">{{i.name}}</option>
+                                            {%endif%}
+                                            {%endfor%}
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Email Id</label></div>
+                                    <div class="col-12 col-md-4"><input type="email" id="text-input" name="email" value="{{emp.email_id}}"  placeholder="Email id of Employee" class="form-control" required></div>
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Password</label></div>
+                                    <div class="col-12 col-md-4"><input type="password" id="text-input" name="password" value="{{emp.password}}"  placeholder="Password of Employee" class="form-control" readonly></div>
+                                </div>
+                                <div class="row form-group">
+                                        <div class="col col-md-2"><label for="text-input" class=" form-control-label">Status</label></div>
+                                        <div class="col-12 col-md-4">
+                                            <div class="form-check">
+                                                {% if emp.status == 'Active' %}
+                                                <div class="radio">
+                                                    <label for="radio1" class="form-check-label ">
+                                                        <input type="radio" id="radio1" name="status" value="Active" class="form-check-input" checked>Active
+                                                    </label>
+                                                </div>
+                                                <div class="radio">
+                                                    <label for="radio2" class="form-check-label ">
+                                                        <input type="radio" id="radio2" name="status" value="Inactive" class="form-check-input">Inactive
+                                                    </label>
+                                                </div>
+                                                {%else%}
+                                                <div class="radio">
+                                                    <label for="radio1" class="form-check-label ">
+                                                        <input type="radio" id="radio1" name="status" value="Active" class="form-check-input" checked>Active
+                                                    </label>
+                                                </div>
+                                                <div class="radio">
+                                                    <label for="radio2" class="form-check-label ">
+                                                        <input type="radio" id="radio2" name="status" value="Inactive" class="form-check-input" checked>Inactive
+                                                    </label>
+                                                </div>
+                                                {%endif%}
+                                            </div>
+                                        </div>
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Joining Date</label></div>
+                                    <div class="col-12 col-md-4"><input type="text" id="text-input" name="joining" value="{{emp.joining_date}}"  placeholder="Joining Date of Employee" class="form-control" readonly></div>
+                                </div>
+                                <br>
+                                    <center><button type="submit" class="btn btn-info">&nbsp;Save &nbsp;</button>
+                                        <a href="/employee/"><input type="button" class="btn btn-info" value="&nbsp;Cancel&nbsp;"></a></center>
+                        </form>         
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{%endblock%}

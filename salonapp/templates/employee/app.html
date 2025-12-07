@@ -1,0 +1,106 @@
+{%extends 'employee/employeebase.html'%}
+{%block demo%}
+{%load static%}
+<div class="breadcrumbs">
+    <div class="col-sm-4">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Dashboard</h1>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-8">
+        <div class="page-header float-right">
+            <div class="page-title">
+                <ol class="breadcrumb text-right">
+                    <li><a href="#">Dashboard</a></li>
+                    <li class="active">Appointment</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="content mt-3">
+    <div class="animated fadeIn">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h1 align="center">Appointments</h1><br>
+                        <table id="bootstrap-data-table-export" class="table">
+                            <thead>
+                                <tr>
+                                    <th>Id</th>
+                                    <th>Customer Name</th>
+                                    <th>Date Time</th>
+                                    <th>Offer</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            {%for a in app%}
+                                <tr>
+                                    <td>{{a.app_id}}</td>
+                                    <td>{{a.cust.name}}</td>
+                                    <td>{{a.datetime}}</td>
+                                    <td>{{a.offer.offer_code}}</td>
+                                </tr>
+                                <tr><td></td><td colspan="3" align="center"><b>Services</b></td></tr>
+                                <tr>
+                                    <td></td>
+                                    <td colspan="3">
+                                    <table class="table">
+                                        <tr>
+                                            <th>App Ser Id</th>
+                                            <th>Service Name</th>
+                                            <th>Quantity</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    {%for s in ser%}
+                                        {%if s.app == a%}
+                                        <tr>
+                                            <td>{{s.a_s_id}}</td>
+                                            <td>{{s.ser.name}}</td>
+                                            <td>{{s.quantity}}</td>
+                                            <td>{{s.status}}</td>
+                                        </tr>
+                                        {%endif%}
+                                    {%endfor%}
+                                    </table>
+                                </td>
+                            </tr>
+                            <tr><td></td><td colspan="3" align="center"><b>Packages</b></td></tr>
+                            <tr>
+                                <td></td>
+                                <td colspan="3">
+                                <table class="table">
+                                    <tr>
+                                        <th>App Pac Id</th>
+                                        <th>Package Name</th>
+                                        <th>Quantity</th>
+                                        <th>Status</th>
+                                    </tr>
+                                    {%for p in pac%}
+                                        {%if p.app == a%}
+                                        
+                                        <tr>
+                                            <td>{{p.a_p_id}}</td>
+                                            <td>{{p.pac.name}}</td>
+                                            <td>{{s.quantity}}</td>
+                                            <td>{{p.status}}</td>
+                                        </tr>
+                                        {%endif%}
+                                    {%endfor%}
+                                </table>
+                            </td>
+                        </tr>
+                                
+                                {%endfor%}
+                            </tbody>
+                        </table>   
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{%endblock%}

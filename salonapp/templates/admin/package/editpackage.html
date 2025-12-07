@@ -1,0 +1,62 @@
+{%extends 'admin/adminbase.html'%}
+{%block demo%}
+{%load static%}
+<div class="breadcrumbs">
+    <div class="col-sm-4">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Dashboard</h1>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-8">
+        <div class="page-header float-right">
+            <div class="page-title">
+                <ol class="breadcrumb text-right">
+                    <li><a href="#">Dashboard</a></li>
+                    <li><a href="#">Services</a></li>
+                    <li class="active">Package</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="content mt-3">
+    <div class="animated fadeIn">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h1 align="center">Edit Package</h1><br>
+                                <form action="/editpackage/{{pac.pac_id}}/" method="post" enctype="multipart/form-data" class="form-horizontal">
+                                    {% csrf_token %}
+                                    <div class="row form-group">  
+                                        <div class="col col-md-3"></div>
+                                            <div class="col-12 col-md-9">
+                                            </div>
+                                    </div>
+                                    <div class="row form-group">
+                                            <div class="col col-md-2"><label for="text-input" class=" form-control-label">Package Name</label></div>
+                                            <div class="col-12 col-md-4"><input type="text" id="text-input" name="name"  value="{{pac.name}}"placeholder="Name of Package" class="form-control" required></div>
+                                                <div class="col col-md-2"><label for="select" class=" form-control-label">Session</label></div>
+                                                <div class="col-12 col-md-4"><input type="number" id="text-input" name="session" value="{{pac.session}}"placeholder="Session of Package" class="form-control" required></div>
+                                    </div>
+                                    <div class="row form-group">
+                                            <div class="col col-md-2"><label for="text-input" class=" form-control-label">Price</label></div>
+                                            <div class="col-12 col-md-4"><input type="number" id="text-input" name="price" value="{{pac.price}}"placeholder="Price of Package" class="form-control" required></div>
+                                            <div class="col col-md-2"><label for="text-input" class=" form-control-label">Image</label></div>
+                                            <div class="col-12 col-md-4">
+                                            <img src="{{pac.image}}" width="50%" height="50%"><br><br>
+                                            <input type="file" id="text-input" name="image"  ></div>
+                                    </div>
+                                    <br>
+                                    <center><button type="submit" class="btn btn-info">&nbsp;Save &nbsp;</button>
+                                        <a href="/package/"><input type="button" class="btn btn-info" value="&nbsp;Cancel&nbsp;"></a></center>         
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {%endblock%}

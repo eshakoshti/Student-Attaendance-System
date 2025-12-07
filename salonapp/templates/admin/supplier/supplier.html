@@ -1,0 +1,120 @@
+{%extends 'admin/adminbase.html'%}
+{%block demo%}
+{%load static%}
+<div class="breadcrumbs">
+    <div class="col-sm-4">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Dashboard</h1>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-8">
+        <div class="page-header float-right">
+            <div class="page-title">
+                <ol class="breadcrumb text-right">
+                    <li><a href="#">Dashboard</a></li>
+                    <li class="active">Supplier</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="content mt-3">
+    <div class="animated fadeIn">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h1 align="center">Supplier</h1><br>
+                        <table id="bootstrap-data-table-export" class="table table-striped table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Id</th>
+                                    <th>Name</th>
+                                    <th>Details</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {%for s in sup%}
+                                <tr>
+                                    <td>{{s.sup_id}}</td>
+                                    <td>{{s.contact_name}}</td>
+                                    <td><a href="/supplierdetail/{{s.sup_id}}/">Show</a></td>
+                                    <td><a href="/editsupplier/{{s.sup_id}}/"><img src="{%static 'admin/images/3.png' %}" alt="Edit"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                        <a href="/deletesupplier/{{s.sup_id}}/" onclick="return confirm('Do you want to delete this data?')"><img src="{%static 'admin/images/delete.png' %}" alt="Edit"></a>
+                                    </td>
+                                </tr>
+                                {%endfor%}
+                            </tbody>
+                        </table><br>
+                        <div class="card-header">
+                            <h1 align="center"> Add Supplier</h1>
+                        </div>
+                        <form action="/addsupplier/" method="post" enctype="multipart/form-data" class="form-horizontal">
+                        {% csrf_token %}
+                            <div class="row form-group">
+                                <div class="col col-md-3"></div>
+                                    <div class="col-12 col-md-9">
+                                    </div>
+                            </div>
+                            <div class="row form-group">
+                                <div class="col col-md-2"><label for="text-input" class=" form-control-label">Contact Name</label></div>
+                                <div class="col-12 col-md-4"><input type="text" id="text-input" name="name" placeholder="Name of Contact" class="form-control" required></div>
+                                <div class="col col-md-2"><label for="text-input" class=" form-control-label">Gender</label></div>
+                                <div class="col col-md-4">
+                                    <div class="form-check">
+                                        <div class="radio">
+                                            <label for="radio1" class="form-check-label ">
+                                                <input type="radio" id="radio1" name="gender" value="Male" class="form-check-input">Male
+                                            </label>
+                                        </div>
+                                        <div class="radio">
+                                            <label for="radio2" class="form-check-label ">
+                                                <input type="radio" id="radio2" name="gender" value="Female" class="form-check-input">Female
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row form-group">
+                                <div class="col col-md-2"><label for="text-input" class=" form-control-label">Contact No</label></div>
+                                <div class="col-12 col-md-4"><input type="tel" id="text-input" name="contactno" pattern="[0-9]{10}" placeholder="Contact No of Supplier" class="form-control" required></div>
+                                <div class="col col-md-2"><label for="text-input" class=" form-control-label">Email Id</label></div>
+                                <div class="col-12 col-md-4"><input type="email" id="text-input" name="email" placeholder="Email Id of Supplier" class="form-control" required></div>
+                            </div>
+                            <div class="row form-group">
+                                <div class="col col-md-2"><label for="text-input" class=" form-control-label">Company Name</label></div>
+                                <div class="col-12 col-md-4">
+                                    <select name="cname" class="form-control" required>
+                                        <option value="0">Please select</option>
+                                        {%for i in brand%}
+                                        <option value="{{i.brand_id}}">{{i.name}}</option>
+                                        {%endfor%}
+                                    </select>
+                                </div>
+                                <div class="col col-md-2"><label for="select" class=" form-control-label">Area Name</label></div>
+                                    <div class="col-12 col-md-4">
+                                        <select name="area" class="form-control" required>
+                                            <option value="0">Please select</option>
+                                            {%for i in area%}
+                                            <option value="{{i.pincode}}">{{i.name}}</option>
+                                            {%endfor%}
+                                        </select>
+                                    </div>
+                            </div>
+                            <div class="row form-group">
+                                <div class="col col-md-2"><label for="text-input" class=" form-control-label">Address</label></div>
+                                <div class="col-12 col-md-4"><textarea name="address" id="textarea-input" rows="9" placeholder="Address" class="form-control" required></textarea></div>
+                            </div>
+                            <br>
+                                <center><button type="submit" class="btn btn-info">&nbsp;Save &nbsp;</button></center>
+                        </form>       
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{%endblock%}

@@ -1,0 +1,76 @@
+{%extends 'employee/employeebase.html'%}
+{%block demo%}
+{%load static%}
+<div class="breadcrumbs">
+    <div class="col-sm-4">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Dashboard</h1>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-8">
+        <div class="page-header float-right">
+            <div class="page-title">
+                <ol class="breadcrumb text-right">
+                    <li><a href="#">Dashboard</a></li>
+                    <li><a href="#">My Profile</a></li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="content mt-3">
+    <div class="animated fadeIn">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-body">
+                        <form action="/employeesave/{{emp.emp_id}}/" method="post" enctype="multipart/form-data" class="form-horizontal">
+                            {% csrf_token %}
+                                <div class="row form-group">
+                                    <div class="col col-md-5"></div>
+                                    <div class="col col-md-2"><img src="{{emp.profile_pic}}" width="500px" height="150px"><br><br></div>
+                                    <div class="col-12 col-md-5"></div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Name</label></div>
+                                    <div class="col-12 col-md-4"><input type="text" id="text-input" name="name" value="{{emp.name}}" placeholder="Name of State" class="form-control" readonly></div>
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">DOB</label></div>
+                                    <div class="col-12 col-md-4"><input type="text" id="text-input" name="name" value="{{emp.dob}}" placeholder="Name of State" class="form-control" readonly></div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Gender</label></div>
+                                    <div class="col-12 col-md-4"><input type="text" id="text-input" name="name" value="{{emp.gender}}" placeholder="Name of State" class="form-control" readonly></div>
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Contact No</label></div>
+                                    <div class="col-12 col-md-4"><input type="text" id="text-input" name="name" value="{{emp.contact_no}}" placeholder="Name of State" class="form-control" readonly></div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Address </label></div>
+                                    <div class="col-12 col-md-4"><textarea name="description" id="textarea-input" rows="9" placeholder="Content..." class="form-control" readonly>{{emp.address}}</textarea></div>
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Area Name</label></div>
+                                    <div class="col-12 col-md-4"><input type="text" id="text-input" name="name" value="{{emp.area.name}}" placeholder="Name of State" class="form-control" readonly></div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Email Id</label></div>
+                                    <div class="col-12 col-md-4"><input type="text" id="text-input" name="name" value="{{emp.email_id}}" placeholder="Name of State" class="form-control" required="required" data-validation-required-message=" Enter Password" readonly></div>
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Password</label></div>
+                                    <div class="col-12 col-md-4"><input type="password" name="password" value="{{emp.password}}" placeholder="Enter Password" class="form-control" ></div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Joining Date</label></div>
+                                    <div class="col-12 col-md-4"><input type="text" id="text-input" name="name" value="{{emp.joining_date}}" placeholder="Name of State" class="form-control" readonly></div>
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Profile Picture</label></div>
+                                    <div class="col-12 col-md-4"><input type="file" id="text-input" name="image"></div>
+                                </div>
+                                <center><button type="submit" class="btn btn-info">&nbsp;Edit &nbsp;</button>&nbsp;&nbsp;
+                                    <a href="/dashboard1/"><button type="button" class="btn btn-info">&nbsp;Back &nbsp;</button></a>
+                                </center>
+                        </form>            
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{%endblock%}

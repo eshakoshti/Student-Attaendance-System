@@ -1,0 +1,75 @@
+{%extends 'admin/adminbase.html'%}
+{%block demo%}
+{%load static%}
+<div class="breadcrumbs">
+    <div class="col-sm-4">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Dashboard</h1>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-8">
+        <div class="page-header float-right">
+            <div class="page-title">
+                <ol class="breadcrumb text-right">
+                    <li><a href="#">Dashboard</a></li>
+                    <li><a href="#">Products</a></li>
+                    <li class="active">Brand</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="content mt-3">
+    <div class="animated fadeIn">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h1 align="center">Brand</h1>
+                        <table id="bootstrap-data-table-export" class="table table-striped table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Id</th>
+                                    <th>Name</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {%for b in brand%}
+                                <tr>
+                                    <td>{{b.brand_id}}</td>
+                                    <td>{{b.name}}</td>
+                                    <td>
+                                        <a href="/editbrand/{{b.brand_id}}/"><img src="{%static 'admin/images/3.png' %}" alt="Edit"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                        <a href="/deletebrand/{{b.brand_id}}/" onclick="return confirm('Do you want to delete this data?')"><img src="{%static 'admin/images/delete.png' %}" alt="Edit"></a>
+                                    </td>
+                                </tr>
+                                {%endfor%}
+                            </tbody>
+                        </table> <br>
+                        <div class="card-header">
+                            <h1 align="center"> Add Brand</h1>
+                        </div>
+                        <form action="/addbrand/" method="post" enctype="multipart/form-data" class="form-horizontal">
+                        {% csrf_token %}
+                            <div class="row form-group">
+                                <div class="col col-md-3"></div>
+                                    <div class="col-12 col-md-9">
+                                    </div>
+                            </div>
+                            <div class="row form-group">
+                                <div class="col col-md-2"><label for="text-input" class=" form-control-label">Brand Name</label></div>
+                                <div class="col-12 col-md-4"><input type="text" id="text-input" name="name" placeholder="Name of Brand" class="form-control" required></div>
+                            </div>
+                            <br>
+                                <center><button type="submit" class="btn btn-info">&nbsp;Save &nbsp;</button></center>
+                        </form>            
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{%endblock%}

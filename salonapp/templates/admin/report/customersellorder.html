@@ -1,0 +1,28 @@
+<h1 align="center">Sell Order Detail </h1>
+<table align="center" border="3px" width="90%">
+    <thead>
+        <tr>                        
+            <th>Id</th>
+            <th>Product Name</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {%for s in selld%}
+        <tr>
+            <td>{{s.sell_d_id}}</td>
+            <td>{{s.pro_d.pro.name}} - {{s.pro_d.quantity}}</td>
+            <td>{{s.quantity}}</td>
+            <td>{{s.price}}</td>
+            <td>{{s.sell.status}}</td>
+        </tr>
+        {%endfor%}
+        <tr>
+            <td>Total Amount</td>
+            <td>{{total}}</td>
+        </tr>
+    </tbody>
+</table>       
+            

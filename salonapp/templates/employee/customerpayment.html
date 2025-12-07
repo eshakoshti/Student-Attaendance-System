@@ -1,0 +1,156 @@
+{%extends 'employee/employeebase.html'%}
+{%block demo%}
+{%load static%}
+<div class="breadcrumbs">
+    <div class="col-sm-4">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Dashboard</h1>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-8">
+        <div class="page-header float-right">
+            <div class="page-title">
+                <ol class="breadcrumb text-right">
+                    <li><a href="#">Dashboard</a></li>
+                    <li><a href="#">Invoice</a></li>
+                    <li class="active">Customer Payment</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="content mt-3">
+    <div class="animated fadeIn">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h1 align="center">Customer Payment </h1>
+                        <table id="bootstrap-data-table-export" class="table table-striped table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Id</th>
+                                    <th>Date</th>
+                                    <th>Sell Name</th>
+                                    <th>Appointment Name</th>
+                                    <th> Deposite Amount</th>
+                                    <th> Status</th>
+                                    <th>Description</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {%for p in pay%}
+                                <tr>
+                                    <td>{{p.p_id}}</td>
+                                    <td>{{p.date}}</td>
+                                    <td>{{p.sell_id.cust.name}}</td>
+                                    <td>{{p.app.cust.name}}</td>
+                                    <td>
+                                        {%if p.amount == None%}
+                                        <p>-</p>
+                                        {%else%}
+                                        {{p.amount}}
+                                        {%endif%}
+                                    </td>
+                                    <td>{{p.status}}</td>
+                                    <td>
+                                        {%if p.description == None%}
+                                        <p>-</p>
+                                        {%else%}
+                                        {{p.description}}
+                                        {%endif%}
+                                    </td>
+                                    <td>
+                                        <a href="/editpay/{{p.p_id}}/"><img src="{%static 'admin/images/3.png' %}" alt="Edit"></a></td>
+                                </tr>
+                                {%endfor%}
+                            </tbody>
+                        </table> 
+                        <div class="card-header">
+                            <h1 align="center">Add Customer Payment</h1>
+                        </div>  
+                        <form action="/addpay/" method="post" enctype="multipart/form-data" class="form-horizontal">
+
+                            {% csrf_token %}
+                                <div class="row form-group">
+                                    <div class="col col-md-3"></div>
+                                        <div class="col-12 col-md-9">
+                                        </div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Date</label></div>
+                                    <div class="col-12 col-md-4"><input type="date" id="text-input" name="date" placeholder="Date of Payment" class="form-control"></div>
+                                </div>
+                                <div class="row form-group">
+                                <div class="col col-md-2"><label for="text-input" class=" form-control-label"></label></div>
+                                    <div class="col col-md-10">
+                                        <div class="form-check">
+                                            <div class="radio"> <label for="radio1" class="form-check-label ">
+                                                <input type="radio"  name="choice" value="sappointment" class="form-check-input">Service Appointment
+                                            </label>
+                                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                            
+                                                <label for="radio1" class="form-check-label ">
+                                                    <input type="radio" name="choice" value="pappointment" class="form-check-input">Package Appointment
+                                                </label>
+                                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                                <label for="radio2" class="form-check-label ">
+                                                    <input type="radio"  name="choice" value="sellorder" class="form-check-input">Sell Order
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Sell Order Name</label></div>
+                                    <div class="col-12 col-md-4"><select name="sname" class="form-control">
+                                        <option value="0">Please select</option>
+                                        {%for i in sell%}
+                                        <option value="{{i.sell_id}}">{{i.cust.name}}</option>
+                                        {%endfor%}
+                                    </select></div>
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Appointment Name</label></div>
+                                    <div class="col-12 col-md-4"><select name="aname" class="form-control">
+                                        <option value="0">Please select</option>
+                                        {%for i in app%}
+                                        <option value="{{i.app_id}}">{{i.cust.name}}</option>
+                                        {%endfor%}
+                                    </select></div>
+                                </div>
+                                    
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Description </label></div>
+                                    <div class="col-12 col-md-4"><textarea name="description"  id="textarea-input" cols="80" rows="5" placeholder="Content..." class="form-control"></textarea></div>
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Deposite Amount </label></div>
+                                    <div class="col-12 col-md-4"><input type="number" name="amount" class="form-control"></div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Status</label></div>
+                                    <div class="col col-md-4">
+                                        <div class="form-check">
+                                            <div class="radio">
+                                                <label for="radio1" class="form-check-label ">
+                                                    <input type="radio" id="radio1" name="status" value="Paid" class="form-check-input">Paid
+                                                </label>
+                                            </div>
+                                            <div class="radio">
+                                                <label for="radio2" class="form-check-label ">
+                                                    <input type="radio" id="radio2" name="status" value="Unpaid" class="form-check-input">Unpaid
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <br>
+                                    <center><button type="submit" class="btn btn-info">&nbsp;Save &nbsp;</button></center>
+                            </form>         
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{%endblock%}

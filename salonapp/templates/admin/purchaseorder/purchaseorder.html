@@ -1,0 +1,91 @@
+{%extends 'admin/adminbase.html'%}
+{%block demo%}
+{%load static%}
+<div class="breadcrumbs">
+    <div class="col-sm-4">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Dashboard</h1>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-8">
+        <div class="page-header float-right">
+            <div class="page-title">
+                <ol class="breadcrumb text-right">
+                    <li><a href="#">Dashboard</a></li>
+                    <li><a href="#">Order</a></li>
+                    <li class="active">Purchase Order</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="content mt-3">
+    <div class="animated fadeIn">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h1 align="center">Purchase Order</h1>
+                        <table id="bootstrap-data-table-export" class="table table-striped table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Id</th>
+                                    <th>Date</th>
+                                    <th>Supplier Name</th>
+                                    <th>Amount</th>
+                                    <th>Details</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {%for p in pur%}
+                                <tr>
+                                    <td>{{p.pur_id}}</td>
+                                    <td>{{p.date}}</td>
+                                    <td>{{p.sup.contact_name}}</td>
+                                    <td>{{p.amount}}</td>
+                                    <td><a href="/purchaseorderdetail/{{p.pur_id}}/">Show</a></td>
+                                    <td>
+                                        <a href="/editpurchaseorder/{{p.pur_id}}/"><img src="{%static 'admin/images/3.png' %}" alt="Edit"></a>&nbsp;&nbsp;&nbsp;&nbsp;
+                                        <a href="/deletepurchaseorder/{{p.pur_id}}/" onclick="return confirm('Do you want to delete this data?')"><img src="{%static 'admin/images/delete.png' %}" alt="Edit"></a>
+                                    </td>
+                                </tr>
+                                {%endfor%}
+                            </tbody>
+                        </table> <br>
+                        <div class="card-header">
+                            <h1 align="center"> Add Purchase Order</h1>
+                        </div>
+                        <form action="/addpurchaseorder/" method="post" enctype="multipart/form-data" class="form-horizontal">
+                        {% csrf_token %}
+                        <div class="row form-group">  
+                            <div class="col col-md-3"></div>
+                                <div class="col-12 col-md-9">
+                                </div>
+                            </div>
+                            <div class="row form-group">
+                                <div class="col col-md-2"><label for="text-input" class=" form-control-label">Date</label></div>
+                                <div class="col-12 col-md-4"><input type="date" id="text-input" name="date" placeholder="Date of Purchase Order" class="form-control"></div>
+                                    <div class="col col-md-2"><label for="select" class=" form-control-label">Supplier Name</label></div>
+                                    <div class="col-12 col-md-4">
+                                        <select name="sup" class="form-control" required>
+                                            <option value="0">Please select</option>
+                                            {%for i in sup%}
+                                            <option value="{{i.sup_id}}">{{i.contact_name}}</option>
+                                            {%endfor%}
+                                        </select>
+                                    </div>
+                            </div>
+                            
+                            <br>
+                                <center><button type="submit" class="btn btn-info">&nbsp;Save &nbsp;</button></center>
+                        </div>            
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{%endblock%}

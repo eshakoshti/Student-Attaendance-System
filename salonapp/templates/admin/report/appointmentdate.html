@@ -1,0 +1,22 @@
+<h1 align="center">Appointmeents </h1>
+<table align="center" border="3px" width="90%">
+    <thead>
+        <tr>                        
+            <th>Id</th>
+            <th>Customer Name</th>
+            <th>Datetime</th>
+            <th>Offer</th>
+        </tr>
+    </thead>
+    <tbody>
+        {%for i in app%}
+        <tr>
+            <td>{{i.app_id}}</td>
+            <td>{{i.cust.name}}</td>
+            <td>{{i.datetime}}</td>
+            <td>{{i.offer.offer_code}}</td>
+        </tr>
+        {%endfor%}
+    </tbody>
+</table>       
+            

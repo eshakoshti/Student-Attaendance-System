@@ -1,0 +1,83 @@
+{%extends 'admin/adminbase.html'%}
+{%block demo%}
+<div class="breadcrumbs">
+    <div class="col-sm-4">
+        <div class="page-header float-left">
+            <div class="page-title">
+                <h1>Dashboard</h1>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-8">
+        <div class="page-header float-right">
+            <div class="page-title">
+                <ol class="breadcrumb text-right">
+                    <li><a href="#">Dashboard</a></li>
+                    <li><a href="/state/">State</a></li>
+                    <li><a href="">city</a></li>
+                    <li class="active">Area</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="content mt-3">
+    <div class="animated fadeIn">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h1 align="center">Edit Area</h1><br>
+                        <form action="/editarea/{{area.pincode}}/" method="post" enctype="multipart/form-data" class="form-horizontal">
+                            {% csrf_token %}
+                            <div class="row form-group">
+                                <div class="col col-md-3"></div>
+                                    <div class="col-12 col-md-9">
+                                    </div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Area Name</label></div>
+                                    <div class="col-12 col-md-4"><input type="text" id="text-input" name="name" value="{{area.name}}" placeholder="Name of Area" class="form-control" required></div>
+                                    <div class="col col-md-2"><label for="text-input" class=" form-control-label">Delivery Charge</label></div>
+                                    <div class="col-12 col-md-4"><input type="number" id="text-input" name="charge" value="{{area.delivery_charge}}" placeholder="Delivery Charge" class="form-control" required></div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-2"><label class=" form-control-label">Servicable</label></div>
+                                    <div class="col col-md-4">
+                                        <div class="form-check">
+                                            {%if area.servicable == 1 %}
+                                            <div class="radio">
+                                                <label for="radio1" class="form-check-label ">
+                                                    <input type="radio" id="radio1" name="servicable" value="1" class="form-check-input" checked>Yes
+                                                </label>
+                                            </div>
+                                            <div class="radio">
+                                                <label for="radio2" class="form-check-label ">
+                                                    <input type="radio" id="radio2" name="servicable" value="0" class="form-check-input">No
+                                                </label>
+                                            </div>
+                                            {%else%}
+                                            <div class="radio">
+                                                <label for="radio1" class="form-check-label ">
+                                                    <input type="radio" id="radio1" name="servicable" value="1" class="form-check-input">Yes
+                                                </label>
+                                            </div>
+                                            <div class="radio">
+                                                <label for="radio2" class="form-check-label ">
+                                                    <input type="radio" id="radio2" name="servicable" value="0" class="form-check-input" checked>No
+                                                </label>
+                                            </div>
+                                            {%endif%}
+                                        </div>
+                                    </div>
+                                </div>
+                                <br>
+                                    <center><button type="submit" class="btn btn-info">&nbsp;Save &nbsp;</button>
+                                        <a href="/area/{{area.city.city_id}}/"><input type="button" class="btn btn-info" value="&nbsp;Cancel&nbsp;"></a></center>           
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{%endblock%}

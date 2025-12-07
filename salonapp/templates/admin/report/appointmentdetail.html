@@ -1,0 +1,53 @@
+<h1 align="center">Appointment Detail </h1>
+<table align="center" border="3px" width="90%">
+    <thead>
+        <tr>                        
+            <th>Id</th>
+            <th>Appointment Name</th>
+            <th>Datetime</th>
+            <th>Offer</th>
+            <th>Service Name</th>
+            <th>Quantity</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {%if status == '0'%}
+        {%for s in appser%}
+        <tr>
+            <td>{{s.a_s_id}}</td>
+            <td>{{s.app.cust.name}}</td>
+            <td>{{s.app.datetime}}</td>
+            <td>
+                {%if s.app.offer == None%}
+                    <p>-<p>
+                {%else%}
+                    {{s.app.offer.offer_code}}
+                {%endif%}
+            </td>
+            <td>{{s.ser.name}}</td>
+            <td>{{s.quantity}}</td>
+            <td>{{s.status}}</td>
+        </tr>
+        {%endfor%}
+        {%else%}
+        {%for p in apppac%}
+        <tr>
+            <td>{{p.a_p_id}}</td>
+            <td>{{p.app.cust.name}}</td>
+            <td>{{p.app.datetime}}</td>
+            <td>
+                {%if p.app.offer == None%}
+                <p>-<p>
+                {%else%}
+                {{p.app.offer.offre_code}}</td>
+                {%endif%}
+            <td>{{p.pac.name}}</td>
+            <td>{{p.quantity}}</td>
+            <td>{{p.status}}</td>
+        </tr>
+        {%endfor%}
+        {%endif%}
+    </tbody>
+</table>       
+            
